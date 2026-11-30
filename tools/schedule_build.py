@@ -483,7 +483,11 @@ def cut_progress_html(rows, T):
     for g in ('A', 'B'):
         rs = [r for r in rows if r['g'] == g]
         cap = sum(int(r['n']) for r in rs)
-        if not cap:
+        if not cap:  # 这周还没排精剪也留这一行（Reina 11/30：格式定了以后每周都一样，不因为没数据就少一块）
+            out += (f'<span class="k">{g} 组精剪</span><div class="pg"><div class="o-cell">'
+                    f'<span class="o-track"><span class="o-fill" style="width:0%"></span></span>'
+                    f'<span class="o-pct"><b>0</b>/0</span></div>'
+                    f'<small>{g} 组原片精剪 tab 这周还没有交付日在本周的行 · 不占每周排期产能</small></div>')
             continue
         got = sum(min(int(r['n']), len(r.get('films', []))) for r in rs)
         pace = sum(int(r['n']) for r in rs if r['d'] < T.isoformat())
@@ -504,7 +508,11 @@ def cut_progress_html(rows, T):
 
 
 def agency_week(plan, T):
-    c = plan.get('capacity_by_week', {}).get(monday(T).isoformat(), {})
+    cbw = plan.get('capacity_by_week', {})
+    w = monday(T).isoformat()
+    # 这周还没写进 capacity_by_week 就沿用最近一周（Reina 11/30：第一屏供给每周都要有，和 plan_sync 换周的产能沿用一致）
+    k = w if w in cbw else max((x for x in cbw if x < w), default=None)
+    c = cbw.get(k, {}) if k else {}
     return {'知定堂星广': c.get('星广（知定堂）', 0), '芦鸣星广': c.get('星广（芦鸣，新）', 0), '唯西星广': c.get('唯西A组星广', 0),
             '悦普星图': c.get('抖音星图达人', 0), '唯西星图': c.get('唯西A组星图', 0)}
 
@@ -517,8 +525,8 @@ def supply_html(week_by_group, rows, ext=None):
     for r in rows:
         cut[r['g']] += int(r['n'])
         typ[r['typ']] += int(r['n'])
-    if not sum(cut.values()):
-        return ''
+    cut.setdefault('A', 0)
+    cut.setdefault('B', 0)
     ext = {k: v for k, v in (ext or {}).items() if v}  # 外部 agency 这周产量（Reina 11/23：悦普星图、知定堂和芦鸣星广也算进总数），取 capacity_by_week
     total = sum(wx.values()) + sum(cut.values()) + sum(ext.values())
     # 精剪按两个维度各拆一次（Reina 11/27：两行混在一起像不 MECE）：谁剪（A/B 组）和剪什么（星广原片/达人原片），每行各自加起来等于总数
@@ -530,7 +538,7 @@ def supply_html(week_by_group, rows, ext=None):
             + '<span class="sup-op">=</span>'
             + card('唯西 AI / 真人二创', sum(wx.values()), f'A 组 {wx["A"]} · B 组 {wx["B"]}')
             + '<span class="sup-op">+</span>'
-            + card('原片精剪', sum(cut.values()), f'谁剪：A 组 {cut["A"]} · B 组 {cut["B"]}<br>剪什么：{t}')
+            + card('原片精剪', sum(cut.values()), f'谁剪：A 组 {cut["A"]} · B 组 {cut["B"]}<br>剪什么：{t or "这周精剪 tab 还没排"}')
             + ''.join('<span class="sup-op">+</span>' + card(title, sum(v for _, v in parts), ' · '.join(f'{k} {v}' for k, v in parts))
                       for title, parts in (('星广', [(k[:-2], v) for k, v in ext.items() if k.endswith('星广')]),
                                            ('抖音星图', [(k[:-2], v) for k, v in ext.items() if k.endswith('星图')])) if parts)

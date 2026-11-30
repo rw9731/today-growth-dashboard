@@ -35,7 +35,12 @@ const __isOld = (s) => {
 const __url = new URL(location.href);
 const __tab = __url.searchParams.get('sheet');
 let __sh = null;
-for (let i = 0; i < 60; i++) {
+let __hidden = null; // 11/30 A 组把 nPw5Dc（新素材每周排期）隐藏了：打开这个网址会落到别的 tab，隐藏的 tab 不算没读到，按空表返回
+for (let i = 0; i < 60 && !__hidden; i++) {
+  try {
+    const __t = __tab && window.spread && (window.spread.sheets || []).find((x) => x.id && x.id() === __tab);
+    if (__t && __t.visible && __t.visible() === false && window.spread.getActiveSheet().id() !== __tab) { __hidden = __t; break; }
+  } catch (e) {}
   try {
     __sh = window.spread && window.spread.getActiveSheet();
     if (__sh && (!__sh.id || !__tab || __sh.id() === __tab) && __WANT[__key(__sh.name())] && (__sh.getText(0, 0) || __sh.getText(0, 1))) break; // 11/12 A 组脚本及成片 A1 表头被清空了
@@ -43,6 +48,9 @@ for (let i = 0; i < 60; i++) {
   } catch (e) { __sh = null; }
   await new Promise((r) => setTimeout(r, 500));
 }
+let __res = __hidden && JSON.stringify({ tab: __key(__hidden.name()), sheet: __tab, doc: __url.pathname.split('/').pop(), rows: [], cov: [], hidden: true });
+__main: {
+if (__hidden) break __main;
 if (!__sh) throw new Error('sheet 没加载，或者这个 tab 不在清单里：' + (__tab || location.href));
 const __name = __key(__sh.name());
 const __hdr = [];
@@ -147,4 +155,6 @@ if (__COV[__name]) {
     __cov.push([r + 1, (__both(r, cs) || '').split('\n')[0].slice(0, 8), /小改/.test(nt) ? 2 : (nt ? 1 : 0), [...new Set(L.map(__hash))].join(' ')]);
   }
 }
-JSON.stringify({ tab: __name, sheet: __tab, doc: __url.pathname.split('/').pop(), rows: __out, cov: __cov });
+__res = JSON.stringify({ tab: __name, sheet: __tab, doc: __url.pathname.split('/').pop(), rows: __out, cov: __cov });
+}
+__res;
