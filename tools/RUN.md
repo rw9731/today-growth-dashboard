@@ -403,6 +403,7 @@ M = 上周一。数据要等「投放数据_分日」更新到周日（周一 07
 - 两组「原片精剪排期」tab（A 0QkwzO、B mICbZe）每次更新排期页前用浏览器读一遍，写 notes/cut-items.json（g、id、row、d 交付日、typ、uc、who、n、done、films 成片 1–3）。
   读法（11/30 起固定）：两个网址 https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=0QkwzO 、https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=mICbZe 各跑一次 tools/cut_read.js 全文，返回的 JSON 原样存成 /tmp/cut/<tab id>.json，再跑 `python3 tools/cut_merge.py --dir /tmp/cut --date T`。11/26 到 11/30 早上这一步漏了，11/30 那周的页面因此少了第一屏「本周素材供给」和 A、B 组精剪两行。
 - 页面格式长期有效（Reina 11/30：「每次我说要改的格式，都是从此以后都要那样的，包括下周」）：每周的页面和上一周的页面同一个格式。第一屏固定有「本周素材供给」一排卡片、A / B 组（AI / 真人二创）、A / B 组精剪、悦普、知定堂进度和两张「还能排」卡片；某一块这周没数据也要留着，写 0 和原因，不能整块不出。schedule_build 已按这个改（精剪没行、capacity_by_week 没有这周时沿用最近一周）。每次出完页面，对照上一周页面的第一屏和各节标题，少了哪块先修好再提交。
+- 产能写法（Reina 11/30：A 组这周按王锦丽报的来）：capacity_by_week[周一] 的组条目里，二创含精剪时另写「排期」（扩量排期真正占的 AI、二创）和「精剪」（精剪 tab 的周产能），plan_sync 换周按「排期」算 meters，精剪产能显示在 A / B 组精剪那一行。这周没给的键（B 组、知定堂、芦鸣、悦普）逐个沿用最近一周；整周没给就连上周的 cap_extra 一起沿用。
 - 隐藏的 tab（11/30 A 组把 nPw5Dc 新素材每周排期隐藏了）：schedule_read.js 返回空表（hidden: true），不算没读到。
 - 排期页 4 节改名「本周素材回收」：总数 = 唯西排期 + 原片精剪；已点亮 / 探索各加一行「原片精剪」（use case 已点亮进已点亮）；分组标题同时写唯西排期自己的占比（70% 目标看这个）。
 - 精剪不套 AI/二创 的预期（没基线），不进产能卡片和 A、B 组进度。成片按文件名关联投放 ID，按成片所在行算（名字里的编号可能抄错）。

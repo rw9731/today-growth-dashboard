@@ -476,7 +476,7 @@ def progress_html(prog, T, wt=None, week_by_group=None, confirmed=None):
     return rows
 
 
-def cut_progress_html(rows, T):
+def cut_progress_html(rows, T, cut_cap=None):
     """原片精剪进度（Reina 11/23：达人 / 星广剪辑的总数要在第一屏）。已交 = 精剪 tab 成片格填了的条数（每行不超过条数）；
     到昨天该交 = 交付日在今天以前的行的条数。精剪不占唯西每周排期产能，单列两行。"""
     out = ''
@@ -487,7 +487,7 @@ def cut_progress_html(rows, T):
             out += (f'<span class="k">{g} 组精剪</span><div class="pg"><div class="o-cell">'
                     f'<span class="o-track"><span class="o-fill" style="width:0%"></span></span>'
                     f'<span class="o-pct"><b>0</b>/0</span></div>'
-                    f'<small>{g} 组原片精剪 tab 这周还没有交付日在本周的行 · 不占每周排期产能</small></div>')
+                    f'<small>{g} 组原片精剪 tab 这周还没有交付日在本周的行' + (f' · 本周精剪产能 {(cut_cap or {}).get(g)}' if (cut_cap or {}).get(g) else '') + ' · 不占每周排期产能</small></div>')
             continue
         got = sum(min(int(r['n']), len(r.get('films', []))) for r in rs)
         pace = sum(int(r['n']) for r in rs if r['d'] < T.isoformat())
@@ -497,8 +497,9 @@ def cut_progress_html(rows, T):
         for r in rs:
             typ[r['typ']] += int(r['n'])
         days = sorted(r['d'] for r in rs)
+        cc = (cut_cap or {}).get(g)
         bits = ['、'.join(f'{k} {v}' for k, v in sorted(typ.items(), key=lambda kv: -kv[1])),
-                f'交付日 {md(date(days[0]))}–{md(date(days[-1]))}', f'到昨天该交 {pace}，已交 {got}', '不占每周排期产能']
+                f'交付日 {md(date(days[0]))}–{md(date(days[-1]))}', f'到昨天该交 {pace}，已交 {got}'] + ([f'本周精剪产能 {cc}，tab 里排了 {cap}'] if cc else []) + ['不占每周排期产能']
         tip = f'{g} 组原片精剪 tab 本周 {len(rs)} 行 {cap} 条，成片格已填 {got} 条'
         out += (f'<span class="k">{g} 组精剪</span><div class="pg"><div class="o-cell">'
                 f'<span class="o-track" title="{html.escape(tip)}"><span class="o-fill" style="width:{min(100, got / cap * 100):.1f}%"></span><i class="o-pace" style="left:{min(100, pace / cap * 100):.1f}%"></i></span>'
@@ -508,13 +509,14 @@ def cut_progress_html(rows, T):
 
 
 def agency_week(plan, T):
+    """外部和 A 组额外产量取 capacity_by_week。这周的条目里没写的键，逐个沿用最近一周写过的（Reina 11/30：
+    A 组这周只给了 A 组的数，知定堂、芦鸣、悦普没给，不能因为这周有条目就把它们算成 0）。"""
     cbw = plan.get('capacity_by_week', {})
     w = monday(T).isoformat()
-    # 这周还没写进 capacity_by_week 就沿用最近一周（Reina 11/30：第一屏供给每周都要有，和 plan_sync 换周的产能沿用一致）
-    k = w if w in cbw else max((x for x in cbw if x < w), default=None)
-    c = cbw.get(k, {}) if k else {}
-    return {'知定堂星广': c.get('星广（知定堂）', 0), '芦鸣星广': c.get('星广（芦鸣，新）', 0), '唯西星广': c.get('唯西A组星广', 0),
-            '悦普星图': c.get('抖音星图达人', 0), '唯西星图': c.get('唯西A组星图', 0)}
+    weeks = sorted((x for x in cbw if x <= w), reverse=True)
+    pick = lambda key: next((cbw[x][key] for x in weeks if isinstance(cbw[x], dict) and isinstance(cbw[x].get(key), (int, float))), 0)
+    return {'知定堂星广': pick('星广（知定堂）'), '芦鸣星广': pick('星广（芦鸣，新）'), '唯西星广': pick('唯西A组星广'),
+            '悦普星图': pick('抖音星图达人'), '唯西星图': pick('唯西A组星图')}
 
 
 def supply_html(week_by_group, rows, ext=None):
@@ -820,7 +822,7 @@ def main():
     fields = dict(
         SUB=short_sub(plan.get('sub', '')) if in_week and not (prog and any(v.get('week') for v in prog.get('groups', {}).values())) else '',
         PROG=progress_html(prog, T, plan.get('week_total') if in_week else None, week_by_group if in_week else None,
-                           plan.get('capacity_confirmed', {}).get(plan['week']) if in_week else None) + cut_progress_html(cut_rows, T) + agency_html(json.load(open(a.agency, encoding='utf-8')) if a.agency else None, T),
+                           plan.get('capacity_confirmed', {}).get(plan['week']) if in_week else None) + cut_progress_html(cut_rows, T, {g: ((plan.get('capacity_by_week', {}).get(monday(T).isoformat(), {}) or {}).get(k) or {}).get('精剪') for g, k in (('A', '唯西A组信息流'), ('B', '唯西B组'))}) + agency_html(json.load(open(a.agency, encoding='utf-8')) if a.agency else None, T),
         CAP=cap_html(plan, T, weekly_plan) if in_week else '',
         SUPPLY=supply_html(week_by_group, cut_rows, agency_week(plan, T)) if in_week else '',
         OUTPUT=output_html(json.load(open(a.output, encoding='utf-8')) if a.output else None),

@@ -74,6 +74,8 @@ def roll_week(P, T):
             'xg': P.get('output_targets', {}).get('xg', 0), 'kol': P.get('output_targets', {}).get('kol', 0)}
     cap = (P.get('capacity_by_week') or {}).get(mon.isoformat()) or {}
     ga, gb = cap.get('唯西A组信息流') or {}, cap.get('唯西B组') or {}
+    # 二创里含精剪时（11/30 A 组二创 260 = 重配 60 + 精剪 200），「排期」写扩量排期真正占的产能，精剪走精剪 tab
+    ga, gb = ga.get('排期') or ga, gb.get('排期') or gb
     note = ''
     if ga.get('AI') and gb.get('AI'):
         c = {'A': (ga['AI'], ga['二创']), 'B': (gb['AI'], gb['二创'])}
@@ -87,7 +89,9 @@ def roll_week(P, T):
         note = '（这周的产能还没写进 capacity_by_week，沿用上周）'
     P['meters'] = [['A 组 AI', 0, c['A'][0]], ['A 组二创', 0, c['A'][1]], ['B 组 AI', 0, c['B'][0]], ['B 组二创', 0, c['B'][1]]]
     P['week'] = mon.isoformat()
-    P['MOVES'], P['MT'], P['cap_extra'] = [], {}, {}
+    # 这周没给产能就整套沿用上周，包括上周的临时增减（Reina 11/30：沿用上周时 A 组二创还是 60，不能又变回 130）
+    prev_extra = (P.get('cap_extra') or {}).get(old.isoformat())
+    P['MOVES'], P['MT'], P['cap_extra'] = [], {}, ({mon.isoformat(): prev_extra} if note and prev_extra else {})
     # 顺延到这周的行，换周后就是这周的排期（11/23：不清掉的话本周回收表、已排条数会漏掉这些行）
     end = (mon + dt.timedelta(days=6)).isoformat()
     for e in P.get('E', []):
