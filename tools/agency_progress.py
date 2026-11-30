@@ -9,7 +9,7 @@
 - 知定堂：本周完成按成片通过算，不按交付日期、不按发布（Reina 11/20）。表里没有通过时间，「交付日期」是排期日，
   上周排的行常在这周才通过。每条视频第一次看到「通过」的日期记在 tools/agency_targets.json 的 zdt_pass_log（tools/zdt_log.py），
   本周完成 = 现在通过、而且通过日期在这周的视频数。条数按「视频链接」那格里的视频（一行常有真人版、AI 版两条）。
-  到昨天该交 = 交付日期在周一到 T-1 的行；晚了 = 交付日期在上周一到 T-1、现在还没通过的行。
+  到昨天该交 = 交付日期在周一到 T-1 的行；晚了 = 交付日期在本周一到 T-1、现在还没通过的行（Reina 11/30：只算这周）。
 """
 import argparse, datetime as dt, json, os, re
 import zdt_log
@@ -89,7 +89,7 @@ def zhidingtang(rows, T, mon, sun, targets):
     passed = zdt_log.update(rows, T, parse_day)
     got = sum(1 for d, _ in passed.values() if mon.isoformat() <= d <= sun.isoformat())
     due = [x for x in wk if x['d'] < T.isoformat()]
-    late = sorted([x for x in prev if not x['done'] and x['vid']], key=lambda x: (x['d'], x['r'])) + [x for x in due if not x['done']]
+    late = [x for x in due if not x['done']]  # Reina 11/30：只算这周，上周没通过的不带进来
     todo = [x for x in wk if not x['done'] and x['d'] >= T.isoformat()]
     return dict(name='知定堂', what='星广成片', unit='条', verb='成片通过', t=t or len(wk), t_note=note, t_stale=stale, sched=len(wk),
                 got=got, total=total, due=len(due), due_got=sum(1 for x in due if x['done']), late=late, todo=todo,
