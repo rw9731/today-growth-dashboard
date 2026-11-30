@@ -365,7 +365,7 @@ const mk=t=>esc(t).replace(/==(.+?)==/g,'<span class="bp-r">$1</span>');
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const booked=liveWeek?.counts||P.WEEK_PLAN;
 const lighting=liveLighting||P.LIGHTING;
-const lit=new Set(Object.keys(lighting.weeks));
+const lit=new Set(Object.keys(lighting.weeks).filter(u=>!(P.AS_EXPLORE||{})[u])); // 路线图点亮过、这周按探索算的（schedule_plan.json 的 AS_EXPLORE）
 const bookedN=us=>sum(us.map(u=>(booked[u]||0)+(CUTB[u]||0))), bookedWX=us=>sum(us.map(u=>booked[u]||0));
 // 暂时暂停（Reina 11/27）：在探索下面单独一块灰色，不再排新素材；名单在 schedule_plan.json 的 PAUSED
 const PAUSED=P.PAUSED||{};

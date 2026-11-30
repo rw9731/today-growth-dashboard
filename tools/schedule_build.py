@@ -786,7 +786,7 @@ def main():
     if not in_week:
         print(f"WARNING schedule_plan.json 的 week 是 {plan.get('week')}，这周的排期还没写进去：页面不显示产能条和结论，排期列是空的")
     lighting = roadmap_lighting(D)
-    lit = lighting['weeks']
+    lit = {u: w for u, w in lighting['weeks'].items() if u not in plan.get('AS_EXPLORE', {})}  # Reina 11/30：路线图点亮过、但这周按探索算的（AS_EXPLORE）
     candidates = list(dict.fromkeys([u for g in plan['GROUPS'] for u in g[1]] + list(week_counts) + list(lit)))
     groups = [['已点亮', [u for u in candidates if u in lit]], ['探索', [u for u in candidates if u not in lit]]]
     listed = set(candidates) | set(plan.get('FOLD', []))
@@ -811,7 +811,7 @@ def main():
     P = dict(E=E, DET=DET, U=U, T=total, UC=names, GROUPS=groups, FOLD=plan.get('FOLD', []), PAUSED=plan.get('PAUSED', {}), MT=plan['MT'], MOVES=plan['MOVES'] if in_week else [], WEEK_PLAN=dict(week_counts),
              days=S['days'], X=X, GL=GL, NOTE=ps03_note(parts, plan.get('ps03_note', '')), START=14 - bars, futDays=W,
              futKey={md(d): d.strftime('%m-%d') for d in fut}, today=md(T), year=T.year, W3=f'{md(D - dt.timedelta(days=5))}–{md(D - dt.timedelta(days=3))}', WE=[md(d) for d in days + fut if d.weekday() >= 5],
-             DIR=plan.get('DIR', []), WT=WT, B=B, BT=batch_line(B, groups, D, total, days), LIGHTING=lighting, RETENTION_REVIEW=RETENTION_REVIEW,
+             DIR=plan.get('DIR', []), AS_EXPLORE=plan.get('AS_EXPLORE', {}), WT=WT, B=B, BT=batch_line(B, groups, D, total, days), LIGHTING=lighting, RETENTION_REVIEW=RETENTION_REVIEW,
              WHY=why_rows(load_why(T), load_batch_notes(), B, names, total, days), BD=batch_detail(R), BN=load_batch_notes(), RT=R.get('rt'), REV=with_links(review), KOL=kol, CUT=cut_entries(cut_rows), WE_PLAN=[{k: e.get(k) for k in ('uc', 'd', 'g', 't', 'n', 'k', 'tpl', 'src', 'sc', 'how', 'tier', 'bt')} for e in weekly_plan], meters=plan.get('meters', []) if in_week else [], HIST=hist_view(R, D), UCCS=load_uccs(D))
     asof = date(plan['asof'])
     prog = json.load(open(a.progress, encoding='utf-8')) if a.progress else None
