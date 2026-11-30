@@ -51,6 +51,10 @@ def main():
         m['cost'] += r['cost']
 
     rows = json.load(open(a.rows))
+    # 星图达人专区（Reina 11/30）：执行表读出来的行存一份到 notes/xt-rows-D.json（D = 投放表最新一天），日报列「执行表里已发布、巨量还没对上的」
+    if not a.dry:
+        last = max(r['date'] for r in compute.load_rows(a.sheet))
+        json.dump(rows, open(os.path.join(os.path.dirname(HERE), 'notes', f'xt-rows-{last}.json'), 'w'), ensure_ascii=False, indent=1)
     best = {}  # mid -> (gap, row)
     unmatched = []
     for row in rows:
