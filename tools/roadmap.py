@@ -18,6 +18,7 @@
 """
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import html
 import json
 import re
@@ -56,6 +57,7 @@ def can_light(cumulative_cents, week_cents, market_cents, cost_floor, share_pct)
     return cumulative_cents >= cost_floor * 100 and market_cents > 0 and week_cents * 100 > market_cents * share_pct
 
 
+# 标题下的「最后更新、数据到」（Reina 11/30：看得出数据到哪天）
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sheet', required=True)
@@ -665,6 +667,7 @@ def render(out, cnt, D, d30, first_day, wk0, wk1, tier_n, lighting, weak_sched, 
 <div class="wk">
   <header>
     <h1>点亮路线图：每个 use case 什么时候测、什么时候点亮、接下来排了什么</h1>
+    <p class="sub updated"><b>最后更新 {dt.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()}，数据到 {D.isoformat() if hasattr(D, 'isoformat') else D}</b></p>
     <p class="sub">数据 {md(first_day)}–{md(D)}（投放数据_分日，两端合计），一行一个 use case（Use case 库里在用和储备的）。</p>
     <p class="def"><b>★ Use case</b>需要{uc_rule}。<br><b>☆ 细分场景</b>需要{scene_rule}。<br>累计从 {md(first_day)} 起算，首次同时达标的当周点亮。每周从周一算到周日，进行中的周统计到数据截止日。</p>
   </header>
