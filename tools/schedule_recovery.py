@@ -23,7 +23,7 @@ def type_label(name, ids, facts, plan_t=''):
     ai_name = re.search(r'(?:^|[_-])AI(?:[_-]|素材|重拍)|AI素材|AI重拍|照真人', name)
     for k in kinds:
         if k.startswith('AI'):
-            # 唯西有时把真人二剪的「来源」报成 AIGC（11/24 涵涵不憨-只剪辑-A402 被算成 AI，Reina 11/30 指出）：
+            # 投放数据_分日的「来源」是我们日更任务按名字填的，名字里没有 today koc/kol 就默认写 AIGC（11/24 涵涵不憨-只剪辑-A402 被算成 AI，Reina 11/30 指出）：
             # 名字里没写 AI，而排期行是二创、或名字写了「只剪辑」，按达人剪辑算
             if not ai_name and (plan_t == '二创' or '只剪辑' in name):
                 return '达人剪辑'
