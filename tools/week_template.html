@@ -83,6 +83,16 @@
   .sc-pat td.num { text-align: right; }
   .sc-pat .small td { color: var(--color-fg-muted); }
   details.wk-more summary { cursor: pointer; font-size: 13px; color: var(--color-fg-muted); padding: 4px 2px; }
+.wk-play { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-border-line, #e4e2dc); text-underline-offset: 3px; cursor: pointer; }
+  .wk-play:hover { color: var(--color-ok, #2563eb); }
+  .wk-play::before { content: '▶ '; font-size: 10px; color: var(--color-fg-muted); }
+  dialog.wk-vd { border: none; border-radius: 12px; padding: 0; background: var(--color-panel, #fff); color: var(--color-fg); width: min(420px, 94vw); max-height: 94vh; }
+  dialog.wk-vd::backdrop { background: rgba(0,0,0,.6); }
+  .wk-vd header { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+  .wk-vd header b { flex: 1; font-weight: 600; word-break: break-all; }
+  .wk-vd header a, .wk-vd header button { flex: none; font-size: 12px; background: none; border: 1px solid var(--color-border-line, #e4e2dc); border-radius: 6px; padding: 2px 8px; color: inherit; cursor: pointer; text-decoration: none; }
+  .wk-vd .box { background: #000; aspect-ratio: 9 / 16; max-height: calc(94vh - 60px); width: 100%; }
+  .wk-vd .box video, .wk-vd .box iframe { width: 100%; height: 100%; border: 0; display: block; }
 </style>
 </head>
 <body>
@@ -356,7 +366,26 @@
   const spark = (td, days) => { const m = d3.max(days) || 1; const w = document.createElement('span'); w.className = 'wk-spark'; w.title = days.map((v, i) => '周' + '一二三四五六日'[i] + ' ' + fmtY(v)).join('\n'); for (const v of days) { const i = document.createElement('i'); i.style.height = Math.max(1, v / m * 18) + 'px'; w.appendChild(i); } td.appendChild(w); };
   const barCell = (td, v, max, px, label) => { const wrap = document.createElement('div'); wrap.className = 'lx-bar'; const bar = document.createElement('i'); bar.style.width = Math.max(2, (v / max) * px) + 'px'; bar.style.background = COLOR; const lab = document.createElement('span'); lab.textContent = label || fmtY(v); wrap.append(bar, lab); td.appendChild(wrap); return wrap; };
   const links = (td, m) => { td.className = 'short lx-links'; const add = (h, t) => { const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; td.appendChild(a); }; if (m.video) add(m.video, '视频'); if (m.link) add(m.link, m.link_type === '原片' ? '原帖' : m.link_type || '链接'); };
-  const nameCell = (td, m) => { td.className = 'wk-name'; td.append(m.name); const s = document.createElement('span'); s.className = 'sub'; s.textContent = '首次消耗 ' + fmtD(m.first) + (m.is_new ? '（本周首次消耗）' : '') + ' · ID ' + m.id; td.appendChild(s); };
+  // 点素材名看视频（Reina 11/30）：抖音作品用抖音的嵌入播放器，其余（唯西日报、巨量）是 mp4 直接放；没有视频、只有原帖的点了新窗口打开原帖
+  const playUrl = (u) => { const d = (u || '').match(/douyin\.com\/(?:video|note)\/(\d+)/); return d ? {kind: 'iframe', src: 'https://open.douyin.com/player/video?vid=' + d[1] + '&autoplay=1'} : /xiaohongshu\.com|xhslink\.cn|feishu\.cn|bilibili\.com/.test(u) ? null : {kind: 'video', src: u}; };
+  const openVideo = (m) => {
+    const p = playUrl(m.video); if (!p) { window.open(m.video, '_blank', 'noopener'); return; }
+    let dlg = document.getElementById('wk-vd');
+    if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'wk-vd'; dlg.className = 'wk-vd'; document.body.appendChild(dlg); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); dlg.addEventListener('close', () => dlg.replaceChildren()); }
+    const head = document.createElement('header'); const b = document.createElement('b'); b.textContent = m.name;
+    const a = document.createElement('a'); a.href = m.video; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '新窗口';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '关闭'; x.onclick = () => dlg.close();
+    head.append(b, a, x);
+    const box = document.createElement('div'); box.className = 'box';
+    const el = document.createElement(p.kind); el.src = p.src;
+    if (p.kind === 'video') { el.controls = true; el.autoplay = true; el.playsInline = true; el.onerror = () => { box.textContent = ''; const t = document.createElement('p'); t.style.cssText = 'color:#fff;padding:16px;font-size:13px'; t.textContent = '视频打不开（巨量链接约 2 天过期），点「新窗口」试试原链接。'; box.appendChild(t); }; }
+    else { el.allow = 'autoplay; fullscreen'; el.allowFullscreen = true; el.referrerPolicy = 'unsafe-url'; }
+    box.appendChild(el); dlg.replaceChildren(head, box); dlg.showModal();
+  };
+  const nameCell = (td, m) => { td.className = 'wk-name';
+    if (m.video) { const a = document.createElement('a'); a.className = 'wk-play'; a.href = m.video; a.textContent = m.name; a.title = '点开看视频'; a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openVideo(m); }); td.appendChild(a); }
+    else if (m.link) { const a = document.createElement('a'); a.href = m.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m.name; a.title = '这条没有投放视频，点开是原帖'; td.appendChild(a); }
+    else td.append(m.name); const s = document.createElement('span'); s.className = 'sub'; s.textContent = '首次消耗 ' + fmtD(m.first) + (m.is_new ? '（本周首次消耗）' : '') + ' · ID ' + m.id; td.appendChild(s); };
 
   // 顶部导航：日报一行、周报一行。列表都从根目录读，旧页面也会看到最新的。
   const navRow = async (file, key, cur, hrefOf, id, n, unit) => {
