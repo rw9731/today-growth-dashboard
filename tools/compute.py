@@ -1727,6 +1727,71 @@ def main():
         kt.append({'kind': ZJH_NAME, 'status': '还没消耗', 'n27': 0, 'cost27': 0.0, 'share27': 0.0, 'cost26': 0.0, 'act27': 0,
                    'cost_w': 0.0, 'act_w': 0, 'rate': None, 'cpr': None, 'n_good': 0, 'grp': kind_grp(ZJH_NAME), **NO3})
 
+    # 星图达人专区（Reina 11/30）：每条星图视频一行，按发布日期排；悦普、唯西、星图合计和全盘对比；执行表里已发布、巨量还没对上或还没花钱的单列
+    import time
+    xt_ids = {i for i in XT} | {r['id'] for r in R if kind_grp(kind_id.get(r['id'])) == '星图'}
+    xt_3 = group3(lambda r: r['id'] if r['id'] in xt_ids else '')
+    by_id = defaultdict(list)
+    for r in allrows:
+        if r['id'] in xt_ids and r['date'] <= D[3]:
+            by_id[r['id']].append(r)
+    xt_mats, xt_wait = [], []
+    for i in sorted(xt_ids):
+        v = XT.get(i) or [kind_id.get(i, ''), '', '']
+        awm = v[2] if len(v) > 2 else ''
+        pub = (dt.datetime.fromtimestamp((int(awm) >> 32) + 8 * 3600, dt.timezone.utc).date().isoformat() if str(awm).isdigit() else (up_day(i) or ''))
+        rs = by_id.get(i, [])
+        tot_cost = sum(r['cost'] for r in rs)
+        post = f'https://www.douyin.com/video/{awm}' if str(awm).isdigit() else ''
+        lk = links.get(i, {})
+        jl = lk['jl'] if lk.get('jl') and int(lk.get('jl_exp', 0)) > time.time() + 3600 else ''
+        base = {'id': i, 'agency': v[0].replace('星图', ''), 'kind': v[0], 'kol': v[1], 'aweme': awm, 'pub': pub,
+                'name': names.get(i, ''), 'video': jl or pick_video(lk) or post, 'post': post}
+        if tot_cost <= 0:
+            xt_wait.append({**base, 'why': '对上了，还没花钱'})
+            continue
+        rw_ = [r for r in R if r['id'] == i]
+        c, a_, rt = win(rw_)
+        ok = a_ >= th['act']
+        rate, cpr = (rt / a_ if ok else None), (c / rt if ok and rt else None)
+        # 累计：D-1 及以前激活的人（D 的次留还没出），消耗也只算到 D-1
+        ca = sum(r['cost'] for r in rs if r['date'] < D[3]); aa = sum(r['act'] for r in rs if r['date'] < D[3]); ra = sum(r['ret'] for r in rs)
+        oka = aa >= th['act']
+        xt_mats.append({**base, 'first': first.get(i, ''), 'cost27': S(rw_, D[3], 'cost'), 'cost26': S(rw_, D[2], 'cost'),
+                        'act27': S(rw_, D[3], 'act'), 'cost_w': c, 'act_w': a_, 'rate': rate, 'cpr': cpr,
+                        'cost_all': tot_cost, 'act_all': aa, 'rate_all': ra / aa if oka else None, 'cpr_all': ca / ra if oka and ra else None,
+                        'days': len({r['date'] for r in rs if r['cost'] > 0}), 'status': label(rate, cpr, c) if (c or S(rw_, D[3], 'cost')) else '昨天和前三天没花钱',
+                        **{k: v_ for k, v_ in (xt_3.get(i) or NO3).items() if k in ('rate3', 'cpr3', 'l7_rate', 'l7_cpr')}})
+    xt_mats.sort(key=lambda m: (m['pub'], m['cost27']), reverse=True)
+    # 执行表里有、巨量还没对上的（第三节之六读执行表时把 rows.json 存到 notes/xt-rows-D.json）
+    xt_rows_ok = False
+    try:
+        xr = json.load(open(os.path.join(os.path.dirname(HERE), 'notes', f'xt-rows-{D[3]}.json')))
+        xt_rows_ok = True
+        have_aw = {str(v[2]) for v in XT.values() if len(v) > 2}
+        for row in xr:
+            awm = str(row.get('aweme_id') or '')
+            if awm.isdigit() and awm not in have_aw:
+                xt_wait.append({'id': '', 'agency': row.get('agency', ''), 'kind': (row.get('agency', '') + '星图'), 'kol': row.get('name', ''), 'aweme': awm,
+                                'pub': dt.datetime.fromtimestamp((int(awm) >> 32) + 8 * 3600, dt.timezone.utc).date().isoformat(), 'name': '',
+                                'video': '', 'post': f'https://www.douyin.com/video/{awm}', 'why': '巨量还没对上（多半还没授权或没投）'})
+    except Exception:  # noqa: BLE001
+        pass
+    xt_wait.sort(key=lambda m: m['pub'], reverse=True)
+    xt_sum = []
+    for k in ('悦普星图', '唯西星图'):
+        row = next((x for x in kt if x['kind'] == k), None)
+        if row:
+            ms = [m for m in xt_mats if m['kind'] == k]
+            xt_sum.append({**row, 'n_all': len(ms) + sum(1 for m in xt_wait if m['kind'] == k), 'cost_all': sum(m['cost_all'] for m in ms)})
+    g = next((x for x in kgt if x['kind'] == '星图'), None)
+    if g:
+        xt_sum.append({**g, 'kind': '星图合计', 'n_all': len(xt_mats) + len(xt_wait), 'cost_all': sum(m['cost_all'] for m in xt_mats)})
+    xt_sum.append({'kind': '全盘', 'n27': o['n27'], 'cost27': o['cost27'], 'share27': 1.0, 'cost26': o['cost26'], 'act27': o['act27'],
+                   'cost_w': cw, 'act_w': aw, 'rate': o['rate_w'], 'cpr': o['cpr_w'], 'rate3': o['rate3_w'], 'cpr3': o['cpr3_w'],
+                   'l7_rate': o['l7_rate_w'], 'l7_cpr': o['l7_cpr_w'], 'status': '', 'n_all': None, 'cost_all': None})
+    xt_meta = {'rows_ok': xt_rows_ok, 'n_mats': len(xt_mats), 'n_wait': len(xt_wait), 'n27': sum(1 for m in xt_mats if m['cost27'] > 0)}
+
     # 单日批次（按首次消耗日期）
     tot = {d: S(R, d, 'cost') for d in D}
     coh = []
@@ -1839,6 +1904,7 @@ def main():
             xt_suspect.append([m['id'], round(m.get('cost27') or 0), k, nm[:40]])
     xt_suspect.sort(key=lambda x: -x[1])
     out['xt_suspect'] = xt_suspect
+    out['xt_mats'], out['xt_wait'], out['xt_sum'], out['xt_meta'] = xt_mats, xt_wait, xt_sum, [xt_meta]
     json.dump(out, open(a.out, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps({'xt_suspect_n': len(xt_suspect), 'unmapped_n': len(unmapped),'unmapped_cost': round(sum(x[1] for x in unmapped)), 'D': D[3], 'rows': len(R), 'cost_D': round(o['cost27']), 'rate_w': o['rate_w'] and round(o['rate_w'], 4),
                       'cpr_w': o['cpr_w'] and round(o['cpr_w'], 1), 'rate3_w': o['rate3_w'] and round(o['rate3_w'], 4),

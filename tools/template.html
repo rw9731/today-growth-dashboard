@@ -471,6 +471,75 @@
     </div>
   </section>
 
+  <section class="lx-sec" id="xingtu">
+    <h2 class="lx-h2">星图达人专区</h2>
+    <p class="lx-note">代理在星图下单、达人本人抖音号发布、授权到巨量投的视频（Reina 11/30）。归属按代理执行表的发布链接对巨量素材 ID（tools/xingtu.json）。<b>发布日</b> = 抖音作品 ID 里带的时间。点素材名打开巨量里投的那条，<b>原帖</b> = 达人抖音原帖。<b>累计</b> = 第一次花钱到 {{D}} 的消耗；累计次留只算到 {{D1}} 激活的人（{{D}} 的次留还没出）。次留、3 留、7 留上色和全盘比，标签口径同四。</p>
+    <h3 class="lx-h3">悦普、唯西和全盘对比</h3>
+    <div class="lx-card lx-scroll">
+      <table class="lx-table">
+        <thead>
+          <tr>
+            <th>代理</th>
+            <th class="num">视频<span class="th-sub">累计条数</span></th>
+            <th class="num">在跑<span class="th-sub">{{D}}</span></th>
+            <th>消耗<span class="th-sub">{{D}}</span></th>
+            <th class="num">占全盘<span class="th-sub">{{D}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{D1}}（对比）</span></th>
+            <th class="num">激活成本<span class="th-sub">{{D}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{W}}</span></th>
+            <th class="num">次留率<span class="th-sub">{{W}} 激活</span></th>
+            <th class="num">次留成本<span class="th-sub">{{W}}</span></th>
+            <th class="num">{{R3N}}率<span class="th-sub">{{W3}} 激活</span></th>
+            <th class="num">{{R3N}}成本<span class="th-sub">{{W3}}</span></th>
+            <th class="num c7">7 留率<span class="th-sub">{{W7}} 激活</span></th>
+            <th class="num c7">7 留成本<span class="th-sub">{{W7}}</span></th>
+            <th class="num">累计消耗<span class="th-sub">到 {{D}}</span></th>
+            <th>标签<span class="th-sub">按 {{W}}</span></th>
+          </tr>
+        </thead>
+        <tbody data-draw="xtsum"></tbody>
+      </table>
+    </div>
+    <h3 class="lx-h3">每条达人视频（按发布日，新的在上）</h3>
+    <div class="lx-card lx-scroll">
+      <table class="lx-table">
+        <thead>
+          <tr>
+            <th>发布日</th>
+            <th>代理</th>
+            <th>达人</th>
+            <th>素材<span class="th-sub">点名字看视频</span></th>
+            <th>首次消耗</th>
+            <th>消耗<span class="th-sub">{{D}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{D1}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{W}}</span></th>
+            <th class="num">激活<span class="th-sub">{{W}}</span></th>
+            <th class="num">次留率<span class="th-sub">{{W}} 激活</span></th>
+            <th class="num">次留成本<span class="th-sub">{{W}}</span></th>
+            <th class="num">{{R3N}}率<span class="th-sub">{{W3}} 激活</span></th>
+            <th class="num">{{R3N}}成本<span class="th-sub">{{W3}}</span></th>
+            <th class="num c7">7 留率<span class="th-sub">{{W7}} 激活</span></th>
+            <th class="num c7">7 留成本<span class="th-sub">{{W7}}</span></th>
+            <th class="num">累计消耗<span class="th-sub">到 {{D}}</span></th>
+            <th class="num">累计次留率<span class="th-sub">到 {{D1}} 激活</span></th>
+            <th class="num">累计次留成本</th>
+            <th>标签<span class="th-sub">按 {{W}}</span></th>
+            <th>原帖</th>
+          </tr>
+        </thead>
+        <tbody data-draw="xtmats"></tbody>
+      </table>
+    </div>
+    <h3 class="lx-h3">已发布、还没起量的</h3>
+    <p class="lx-note" data-draw="xtwait-note"></p>
+    <div class="lx-card lx-scroll">
+      <table class="lx-table">
+        <thead><tr><th>发布日</th><th>代理</th><th>达人</th><th>素材</th><th>情况</th><th>原帖</th></tr></thead>
+        <tbody data-draw="xtwait"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="lx-sec" id="good">
     <h2 class="lx-h2">四、昨天消耗排行（含能放量 + 次留好的素材）</h2>
     <p class="lx-note">按昨天消耗排：只列昨天花了 <b data-draw="th-rank">—</b> 以上的素材。<span data-draw="ret-good-rule"></span><b>能放量</b> = 三天消耗超过 <b data-draw="th-scale">—</b>。<b>新上线</b> = 首次消耗在前天或昨天，次留两格先空着。绿底 = 首次消耗在本周（{{WEEK}} 起）。<b>排位</b>（Reina 11/20，挑头部变式用）：近 3 天（{{D2}} 到 {{D}}）消耗在这 3 天所有花了钱的素材里排第几百分位（<span data-draw="rk-th"></span>）。<b>P99 以上实线框 = S 级头部</b>，<b>P98 以上虚线框 = 头部</b>；P97 以下只写近 3 天消耗、不写排位。首次消耗 3 天内的写「首花第几天」，是刚冒出来的新头部，次留不拖后腿的直接进头部变式排期。点素材名字直接打开巨量里投的那条视频；其他链接：原帖 = 博主原帖，成片 = 唯西表里的成片和脚本。<b>单项目最高消耗</b>、<b>头部占比</b>看素材能不能在单个项目里带量（Reina 11/11）：单项目过 ¥1,000 标绿，优先加产；昨天花了 ¥1,000 以上、但单项目不到 ¥500 的标红，是分散在很多项目里各跑一点。按巨量广告的项目拆（智擎户和普通户都算）。<b>当天次留率</b>、<b>当天次留成本</b>是 {{D}} 当天激活的人第二天的次留，要再过一天才回传完，所以出日报时先写「待回补」，下一天出日报时补上（Reina 11/11）；和全盘同一天比上色<span data-draw="rtd-all"></span>，当天激活不到 <b data-draw="th-act2">—</b> 个的灰字带激活数、不上色。标签只看前三天激活的人；回补后当天激活够数、<span data-draw="rtd-good-rule">当天次留率和次留成本都好于全盘</span>的，标签本来不是次留好的，标签下面加一行「几号次留变好」（比如「9 号次留变好」）。</p>
@@ -1095,6 +1164,73 @@
     box.appendChild(tbl); markStar(tbl);
   }
 
+
+  // 星图达人专区（Reina 11/30）：悦普、唯西、星图合计和全盘对比；每条达人视频按发布日；已发布还没起量的
+  if (!(data('xt_mats') || []).length && !(data('xt_wait') || []).length) { const s = document.getElementById('xingtu'); if (s) s.hidden = true; }
+  const xtLink = (c, href, text) => { if (!href) { c.textContent = text; return; } const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'lx-namelink'; a.textContent = text; c.appendChild(a); };
+  fill('xtsum', (tb) => {
+    const rows = data('xt_sum') || []; const max = d3.max(rows.filter((r) => r.kind !== '全盘'), (r) => r.cost27) || 1;
+    for (const r of rows) {
+      const tr = document.createElement('tr'); const td = cellMaker(tr); const all = r.kind === '全盘';
+      if (all || r.kind === '星图合计') tr.style.fontWeight = '600';
+      td('short').textContent = r.kind;
+      td('num').textContent = r.n_all == null ? '' : fmtN(r.n_all);
+      td('num').textContent = fmtN(r.n27);
+      if (all) td('num').textContent = fmtY(r.cost27); else barCell(td(), r.cost27, max, 80);
+      td('num').textContent = fmtP0(r.share27);
+      td('num muted').textContent = fmtY(r.cost26);
+      td('num').textContent = r.act27 ? fmtY(r.cost27 / r.act27) : '—';
+      td('num muted').textContent = fmtY(r.cost_w);
+      const cr = td(all ? 'num' : rateCls(r.rate, o, t)); cr.textContent = r.rate == null ? '激活太少' : fmtRetRate(r.rate);
+      const cc = td(all ? 'num' : cprCls(r.cpr, r.rate, o, t)); cc.textContent = fmtY(r.cpr);
+      if (all) { td('num').textContent = fmtP(r.rate3); td('num').textContent = fmtY(r.cpr3); td('num c7').textContent = fmtP(r.l7_rate); td('num c7').textContent = fmtY(r.l7_cpr); } else ret3(td, r, o);
+      td('num').textContent = r.cost_all == null ? '' : fmtY(r.cost_all);
+      const sc = td(); if (r.status) pill(sc, r.status, tagCls(r.status));
+      tb.appendChild(tr);
+    }
+  });
+  fill('xtmats', (tb) => {
+    const ms = data('xt_mats') || []; const max = d3.max(ms, (m) => m.cost27) || 1;
+    for (const m of ms) {
+      const tr = document.createElement('tr'); const td = cellMaker(tr);
+      td('date').textContent = fmtD(m.pub);
+      td('short').textContent = m.agency;
+      const kc = td('short'); kc.textContent = m.kol; kc.style.fontWeight = '600';
+      const nc = td('name'); const nm = m.name || m.id; xtLink(nc, m.video, nm.length > 26 ? nm.slice(0, 26) + '…' : nm); nc.title = nm + '\n' + m.id;
+      td(m.first && m.first >= (t.week || '9999') ? 'date new' : 'date').textContent = m.first ? fmtD(m.first) : '—';
+      barCell(td(), m.cost27, max, 60);
+      td('num muted').textContent = fmtY(m.cost26);
+      td('num muted').textContent = fmtY(m.cost_w);
+      td('num muted').textContent = fmtN(m.act_w);
+      const cr = td(m.rate == null ? 'num muted' : rateCls(m.rate, o, t)); cr.textContent = m.rate == null ? '激活太少' : fmtRetRate(m.rate);
+      const cc = td(m.rate == null ? 'num muted' : cprCls(m.cpr, m.rate, o, t)); cc.textContent = m.rate == null ? '' : fmtY(m.cpr);
+      ret3(td, m, o);
+      td('num').textContent = fmtY(m.cost_all);
+      const ar = td(m.rate_all == null ? 'num muted' : rateCls(m.rate_all, o, t)); ar.textContent = m.rate_all == null ? '激活太少' : fmtRetRate(m.rate_all);
+      const ac = td(m.rate_all == null ? 'num muted' : cprCls(m.cpr_all, m.rate_all, o, t)); ac.textContent = m.rate_all == null ? '' : fmtY(m.cpr_all);
+      const sc = td(); pill(sc, m.status, tagCls(m.status));
+      xtLink(td(), m.post, m.post ? '原帖' : '—');
+      tb.appendChild(tr);
+    }
+  });
+  fill('xtwait', (tb) => {
+    const ms = data('xt_wait') || [];
+    if (!ms.length) { const tr = document.createElement('tr'); const c = cellMaker(tr)('muted'); c.colSpan = 6; c.textContent = '没有'; tb.appendChild(tr); return; }
+    for (const m of ms) {
+      const tr = document.createElement('tr'); const td = cellMaker(tr);
+      td('date').textContent = fmtD(m.pub); td('short').textContent = m.agency;
+      const kc = td('short'); kc.textContent = m.kol; kc.style.fontWeight = '600';
+      const nc = td('name'); if (m.id) xtLink(nc, m.video, m.name || m.id); else nc.textContent = '—';
+      td('short').textContent = m.why;
+      xtLink(td(), m.post, m.post ? '原帖' : '—');
+      tb.appendChild(tr);
+    }
+  });
+  fill('xtwait-note', (el) => {
+    const x = one('xt_meta') || {};
+    el.innerHTML = '两种：已经对上巨量素材但还没花过钱的；代理执行表里已经发布、巨量里还对不上的（多半还没授权或还没投，可以找代理催）。'
+      + (x.rows_ok ? '' : '<b>这天没存代理执行表</b>，只列了已对上还没花钱的。');
+  });
 
   // 分端（Reina 11/16）：近 5 天 iOS 和安卓
   fill('platrows', (tb) => {
