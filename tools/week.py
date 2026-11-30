@@ -140,6 +140,7 @@ def main():
     by_uc = defaultdict(list)
     for r in RW + [x for x in RP if x["date"] not in span(W)]:
         by_uc[r['uc']].append(r)
+    bar = min(0.30, rw) if rw else 0.30  # 次留达标线，和 C.ret_good 一致：次留率 ≥ 30%，或不低于全盘（11/30 补：T3 标签用到它但没定义）
     uct = []
     for uc, rs in by_uc.items():
         if uc in C.NO_PLAN or uc not in ucs or '旧编号' in ucs[uc].get('short', ''):
