@@ -432,18 +432,19 @@ def progress_html(prog, T, wt=None, week_by_group=None, confirmed=None):
             continue
         wd, wg = x['week']['due'], x['week']['got']
         if prog.get('since', '') < monday(T).isoformat():
-            # 周一核对的是上周（T-1 所在周），不能拿这周产能比（Reina 11/23 看到 A 组 253/230）
-            rng = f"{md(date(prog['since']))}–{md(date(prog['upto']))}"
-            lag = wd - wg
-            state = f'<em class="o-late">差 {lag}</em>' if lag > 0 else '<em class="o-over">交齐</em>'
-            booked = week_by_group.get(k, 0) if week_by_group is not None else 0
-            capn = wt.get(k)
-            bits = [f'这是上周 {rng} 的交付：应交 {wd}，已交 {wg}', '这周的交付明天开始算']
-            if capn:
-                bits.append(f'<span data-plan-progress="{k}">本周已排 {booked} / 产能 {capn}</span>')
+            # 周一的 progress.json 核对的是上周（T-1 所在周）。Reina 11/30：别把上周进度混进这周页面，
+            # 这里只画这周：已交按 0 算（这周的交付明天才开始核对），上周的结果留在上周页面。
+            cap = wt.get(k) or (week_by_group or {}).get(k, 0)
+            if not cap:
+                continue
+            booked = week_by_group.get(k, 0) if week_by_group is not None else cap
+            diff = f'，比产能多 {booked - cap}' if booked > cap else f'，比产能少 {cap - booked}' if booked < cap else ''
+            bits = ['这周的交付明天开始核对：到昨天该交 0，已交 0',
+                    f'<span data-plan-progress="{k}">本周已排 {booked}{diff}</span>',
+                    f'按 {cap} 算，{left} 天（含周末）每天约 {-(-cap // left)} 条']
             rows += (f'<span class="k">{k} 组<small class="k-sub">（AI / 真人二创）</small></span><div class="pg"><div class="o-cell">'
-                     f'<span class="o-track" title="上周应交 {wd}，已交 {wg}"><span class="o-fill" style="width:{min(100, wg / wd * 100):.1f}%"></span></span>'
-                     f'<span class="o-pct"><b>{wg}</b>/{wd}{state}</span></div>'
+                     f'<span class="o-track" title="本周产能 {cap} 条，这周的交付明天开始核对"><span class="o-fill" style="width:0%"></span><i class="o-pace" style="left:0%"></i></span>'
+                     f'<span class="o-pct"><b>0</b>/{cap}<em class="o-over">没落下</em></span></div>'
                      f'<small>{" · ".join(bits)}</small></div>')
             continue
         cap = wt.get(k) or wd
