@@ -1757,7 +1757,7 @@ def main():
         # 累计：D-1 及以前激活的人（D 的次留还没出），消耗也只算到 D-1
         ca = sum(r['cost'] for r in rs if r['date'] < D[3]); aa = sum(r['act'] for r in rs if r['date'] < D[3]); ra = sum(r['ret'] for r in rs)
         oka = aa >= th['act']
-        xt_mats.append({**base, 'first': first.get(i, ''), 'cost27': S(rw_, D[3], 'cost'), 'cost26': S(rw_, D[2], 'cost'),
+        xt_mats.append({**base, 'first': first.get(i, ''), 'cost_wk': sum(r['cost'] for r in rs if r['date'] >= th['week']), 'cost27': S(rw_, D[3], 'cost'), 'cost26': S(rw_, D[2], 'cost'),
                         'act27': S(rw_, D[3], 'act'), 'cost_w': c, 'act_w': a_, 'rate': rate, 'cpr': cpr,
                         'cost_all': tot_cost, 'act_all': aa, 'rate_all': ra / aa if oka else None, 'cpr_all': ca / ra if oka and ra else None,
                         'days': len({r['date'] for r in rs if r['cost'] > 0}), 'status': label(rate, cpr, c) if (c or S(rw_, D[3], 'cost')) else '昨天和前三天没花钱',
@@ -1779,17 +1779,25 @@ def main():
         pass
     xt_wait.sort(key=lambda m: m['pub'], reverse=True)
     xt_sum = []
+    # 本周消耗（Reina 11/30「按周看」）：本周一到 D
+    wk_cost = defaultdict(float)
+    for r in allrows:
+        if th['week'] <= r['date'] <= D[3]:
+            k = kind_of(r['src'], r['track'], names.get(r['id'], r['id']), r['id'], kl=False) if r['id'] in xt_ids else ''
+            wk_cost['全盘'] += r['cost']
+            if k:
+                wk_cost[k] += r['cost']; wk_cost['星图合计'] += r['cost']
     for k in ('悦普星图', '唯西星图'):
         row = next((x for x in kt if x['kind'] == k), None)
         if row:
             ms = [m for m in xt_mats if m['kind'] == k]
-            xt_sum.append({**row, 'n_all': len(ms) + sum(1 for m in xt_wait if m['kind'] == k), 'cost_all': sum(m['cost_all'] for m in ms)})
+            xt_sum.append({**row, 'n_all': len(ms) + sum(1 for m in xt_wait if m['kind'] == k), 'cost_wk': wk_cost[k], 'cost_all': sum(m['cost_all'] for m in ms)})
     g = next((x for x in kgt if x['kind'] == '星图'), None)
     if g:
-        xt_sum.append({**g, 'kind': '星图合计', 'n_all': len(xt_mats) + len(xt_wait), 'cost_all': sum(m['cost_all'] for m in xt_mats)})
+        xt_sum.append({**g, 'kind': '星图合计', 'n_all': len(xt_mats) + len(xt_wait), 'cost_wk': wk_cost['星图合计'], 'cost_all': sum(m['cost_all'] for m in xt_mats)})
     xt_sum.append({'kind': '全盘', 'n27': o['n27'], 'cost27': o['cost27'], 'share27': 1.0, 'cost26': o['cost26'], 'act27': o['act27'],
                    'cost_w': cw, 'act_w': aw, 'rate': o['rate_w'], 'cpr': o['cpr_w'], 'rate3': o['rate3_w'], 'cpr3': o['cpr3_w'],
-                   'l7_rate': o['l7_rate_w'], 'l7_cpr': o['l7_cpr_w'], 'status': '', 'n_all': None, 'cost_all': None})
+                   'l7_rate': o['l7_rate_w'], 'l7_cpr': o['l7_cpr_w'], 'status': '', 'n_all': None, 'cost_wk': wk_cost['全盘'], 'cost_all': None})
     xt_meta = {'rows_ok': xt_rows_ok, 'n_mats': len(xt_mats), 'n_wait': len(xt_wait), 'n27': sum(1 for m in xt_mats if m['cost27'] > 0)}
 
     # 单日批次（按首次消耗日期）

@@ -485,6 +485,7 @@
             <th>消耗<span class="th-sub">{{D}}</span></th>
             <th class="num">占全盘<span class="th-sub">{{D}}</span></th>
             <th class="num">消耗<span class="th-sub">{{D1}}（对比）</span></th>
+            <th class="num">本周消耗<span class="th-sub">{{WEEK}} 到 {{D}}</span></th>
             <th class="num">激活成本<span class="th-sub">{{D}}</span></th>
             <th class="num">消耗<span class="th-sub">{{W}}</span></th>
             <th class="num">次留率<span class="th-sub">{{W}} 激活</span></th>
@@ -500,7 +501,8 @@
         <tbody data-draw="xtsum"></tbody>
       </table>
     </div>
-    <h3 class="lx-h3">每条达人视频（按发布日，新的在上）</h3>
+    <h3 class="lx-h3">本周发布的达人视频（{{WEEK}} 起，全部列出）</h3>
+    <p class="lx-note" data-draw="xtweek-note"></p>
     <div class="lx-card lx-scroll">
       <table class="lx-table">
         <thead>
@@ -512,6 +514,7 @@
             <th>首次消耗</th>
             <th>消耗<span class="th-sub">{{D}}</span></th>
             <th class="num">消耗<span class="th-sub">{{D1}}</span></th>
+            <th class="num">本周消耗<span class="th-sub">{{WEEK}} 到 {{D}}</span></th>
             <th class="num">消耗<span class="th-sub">{{W}}</span></th>
             <th class="num">激活<span class="th-sub">{{W}}</span></th>
             <th class="num">次留率<span class="th-sub">{{W}} 激活</span></th>
@@ -527,17 +530,42 @@
             <th>原帖</th>
           </tr>
         </thead>
-        <tbody data-draw="xtmats"></tbody>
+        <tbody data-draw="xtmats-week"></tbody>
       </table>
     </div>
-    <h3 class="lx-h3">已发布、还没起量的</h3>
-    <p class="lx-note" data-draw="xtwait-note"></p>
+    <details class="xt-old">
+      <summary class="lx-h3" style="cursor:pointer" data-draw="xtold-sum">之前发布的</summary>
     <div class="lx-card lx-scroll">
       <table class="lx-table">
-        <thead><tr><th>发布日</th><th>代理</th><th>达人</th><th>素材</th><th>情况</th><th>原帖</th></tr></thead>
-        <tbody data-draw="xtwait"></tbody>
+        <thead>
+          <tr>
+            <th>发布日</th>
+            <th>代理</th>
+            <th>达人</th>
+            <th>素材<span class="th-sub">点名字看视频</span></th>
+            <th>首次消耗</th>
+            <th>消耗<span class="th-sub">{{D}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{D1}}</span></th>
+            <th class="num">本周消耗<span class="th-sub">{{WEEK}} 到 {{D}}</span></th>
+            <th class="num">消耗<span class="th-sub">{{W}}</span></th>
+            <th class="num">激活<span class="th-sub">{{W}}</span></th>
+            <th class="num">次留率<span class="th-sub">{{W}} 激活</span></th>
+            <th class="num">次留成本<span class="th-sub">{{W}}</span></th>
+            <th class="num">{{R3N}}率<span class="th-sub">{{W3}} 激活</span></th>
+            <th class="num">{{R3N}}成本<span class="th-sub">{{W3}}</span></th>
+            <th class="num c7">7 留率<span class="th-sub">{{W7}} 激活</span></th>
+            <th class="num c7">7 留成本<span class="th-sub">{{W7}}</span></th>
+            <th class="num">累计消耗<span class="th-sub">到 {{D}}</span></th>
+            <th class="num">累计次留率<span class="th-sub">到 {{D1}} 激活</span></th>
+            <th class="num">累计次留成本</th>
+            <th>标签<span class="th-sub">按 {{W}}</span></th>
+            <th>原帖</th>
+          </tr>
+        </thead>
+        <tbody data-draw="xtmats-old"></tbody>
       </table>
     </div>
+    </details>
   </section>
 
   <section class="lx-sec" id="good">
@@ -1179,6 +1207,7 @@
       if (all) td('num').textContent = fmtY(r.cost27); else barCell(td(), r.cost27, max, 80);
       td('num').textContent = fmtP0(r.share27);
       td('num muted').textContent = fmtY(r.cost26);
+      const wk = td('num'); wk.textContent = fmtY(r.cost_wk); wk.style.fontWeight = '600';
       td('num').textContent = r.act27 ? fmtY(r.cost27 / r.act27) : '—';
       td('num muted').textContent = fmtY(r.cost_w);
       const cr = td(all ? 'num' : rateCls(r.rate, o, t)); cr.textContent = r.rate == null ? '激活太少' : fmtRetRate(r.rate);
@@ -1189,47 +1218,51 @@
       tb.appendChild(tr);
     }
   });
-  fill('xtmats', (tb) => {
-    const ms = data('xt_mats') || []; const max = d3.max(ms, (m) => m.cost27) || 1;
-    for (const m of ms) {
-      const tr = document.createElement('tr'); const td = cellMaker(tr);
-      td('date').textContent = fmtD(m.pub);
-      td('short').textContent = m.agency;
-      const kc = td('short'); kc.textContent = m.kol; kc.style.fontWeight = '600';
-      const nc = td('name'); const nm = m.name || m.id; xtLink(nc, m.video, nm.length > 26 ? nm.slice(0, 26) + '…' : nm); nc.title = nm + '\n' + m.id;
-      td(m.first && m.first >= (t.week || '9999') ? 'date new' : 'date').textContent = m.first ? fmtD(m.first) : '—';
-      barCell(td(), m.cost27, max, 60);
-      td('num muted').textContent = fmtY(m.cost26);
-      td('num muted').textContent = fmtY(m.cost_w);
-      td('num muted').textContent = fmtN(m.act_w);
-      const cr = td(m.rate == null ? 'num muted' : rateCls(m.rate, o, t)); cr.textContent = m.rate == null ? '激活太少' : fmtRetRate(m.rate);
-      const cc = td(m.rate == null ? 'num muted' : cprCls(m.cpr, m.rate, o, t)); cc.textContent = m.rate == null ? '' : fmtY(m.cpr);
-      ret3(td, m, o);
-      td('num').textContent = fmtY(m.cost_all);
-      const ar = td(m.rate_all == null ? 'num muted' : rateCls(m.rate_all, o, t)); ar.textContent = m.rate_all == null ? '激活太少' : fmtRetRate(m.rate_all);
-      const ac = td(m.rate_all == null ? 'num muted' : cprCls(m.cpr_all, m.rate_all, o, t)); ac.textContent = m.rate_all == null ? '' : fmtY(m.cpr_all);
-      const sc = td(); pill(sc, m.status, tagCls(m.status));
+  // 本周发布的（Reina 11/30：「本周发布的都放」）：花了钱的、对上了还没花钱的、执行表里有但巨量还没对上的都列；之前发布的收起来
+  const XT_ALL = [...(data('xt_mats') || []), ...(data('xt_wait') || [])].sort((a, b) => (b.pub || '').localeCompare(a.pub || '') || (b.cost27 || 0) - (a.cost27 || 0));
+  const XT_WK = t.week || '9999';
+  const xtRow = (tb, m, max) => {
+    const tr = document.createElement('tr'); const td = cellMaker(tr);
+    td('date').textContent = fmtD(m.pub);
+    td('short').textContent = m.agency;
+    const kc = td('short'); kc.textContent = m.kol; kc.style.fontWeight = '600';
+    const nc = td('name'); const nm = m.name || m.id || '';
+    if (nm) { xtLink(nc, m.video, nm.length > 26 ? nm.slice(0, 26) + '…' : nm); nc.title = nm + (m.id ? '\n' + m.id : ''); } else nc.textContent = '—';
+    if (m.why) {
+      td('date').textContent = '—';
+      const w = td('muted'); w.colSpan = 15; w.textContent = m.why;
       xtLink(td(), m.post, m.post ? '原帖' : '—');
-      tb.appendChild(tr);
+      tb.appendChild(tr); return;
     }
+    td(m.first && m.first >= XT_WK ? 'date new' : 'date').textContent = m.first ? fmtD(m.first) : '—';
+    barCell(td(), m.cost27, max, 60);
+    td('num muted').textContent = fmtY(m.cost26);
+    const wk = td('num'); wk.textContent = fmtY(m.cost_wk); wk.style.fontWeight = '600';
+    td('num muted').textContent = fmtY(m.cost_w);
+    td('num muted').textContent = fmtN(m.act_w);
+    const cr = td(m.rate == null ? 'num muted' : rateCls(m.rate, o, t)); cr.textContent = m.rate == null ? '激活太少' : fmtRetRate(m.rate);
+    const cc = td(m.rate == null ? 'num muted' : cprCls(m.cpr, m.rate, o, t)); cc.textContent = m.rate == null ? '' : fmtY(m.cpr);
+    ret3(td, m, o);
+    td('num').textContent = fmtY(m.cost_all);
+    const ar = td(m.rate_all == null ? 'num muted' : rateCls(m.rate_all, o, t)); ar.textContent = m.rate_all == null ? '激活太少' : fmtRetRate(m.rate_all);
+    const ac = td(m.rate_all == null ? 'num muted' : cprCls(m.cpr_all, m.rate_all, o, t)); ac.textContent = m.rate_all == null ? '' : fmtY(m.cpr_all);
+    const sc = td(); pill(sc, m.status, tagCls(m.status));
+    xtLink(td(), m.post, m.post ? '原帖' : '—');
+    tb.appendChild(tr);
+  };
+  const xtFill = (name, ms) => fill(name, (tb) => {
+    if (!ms.length) { const tr = document.createElement('tr'); const c = cellMaker(tr)('muted'); c.colSpan = 20; c.textContent = '没有'; tb.appendChild(tr); return; }
+    const max = d3.max(ms, (m) => m.cost27 || 0) || 1;
+    for (const m of ms) xtRow(tb, m, max);
   });
-  fill('xtwait', (tb) => {
-    const ms = data('xt_wait') || [];
-    if (!ms.length) { const tr = document.createElement('tr'); const c = cellMaker(tr)('muted'); c.colSpan = 6; c.textContent = '没有'; tb.appendChild(tr); return; }
-    for (const m of ms) {
-      const tr = document.createElement('tr'); const td = cellMaker(tr);
-      td('date').textContent = fmtD(m.pub); td('short').textContent = m.agency;
-      const kc = td('short'); kc.textContent = m.kol; kc.style.fontWeight = '600';
-      const nc = td('name'); if (m.id) xtLink(nc, m.video, m.name || m.id); else nc.textContent = '—';
-      td('short').textContent = m.why;
-      xtLink(td(), m.post, m.post ? '原帖' : '—');
-      tb.appendChild(tr);
-    }
-  });
-  fill('xtwait-note', (el) => {
-    const x = one('xt_meta') || {};
-    el.innerHTML = '两种：已经对上巨量素材但还没花过钱的；代理执行表里已经发布、巨量里还对不上的（多半还没授权或还没投，可以找代理催）。'
-      + (x.rows_ok ? '' : '<b>这天没存代理执行表</b>，只列了已对上还没花钱的。');
+  const XT_W = XT_ALL.filter((m) => (m.pub || '') >= XT_WK), XT_O = XT_ALL.filter((m) => (m.pub || '') < XT_WK);
+  xtFill('xtmats-week', XT_W); xtFill('xtmats-old', XT_O);
+  fill('xtold-sum', (el) => { el.textContent = '之前发布的（' + XT_O.length + ' 条，本周花了 ' + fmtY(d3.sum(XT_O, (m) => m.cost_wk || 0)) + '，点开看）'; });
+  fill('xtweek-note', (el) => {
+    const x = one('xt_meta') || {}; const sp = XT_W.filter((m) => !m.why);
+    el.innerHTML = '本周发布 <b>' + XT_W.length + '</b> 条：花了钱的 <b>' + sp.length + '</b> 条（本周共 ' + fmtY(d3.sum(sp, (m) => m.cost_wk || 0)) + '，昨天 ' + fmtY(d3.sum(sp, (m) => m.cost27 || 0)) + '），'
+      + '还没花钱或巨量还没对上的 <b>' + (XT_W.length - sp.length) + '</b> 条（灰字写原因；巨量还对不上的多半还没授权或还没投，可以找代理催）。'
+      + (x.rows_ok ? '' : '<b>这天没存代理执行表</b>，执行表里已发布、巨量还没对上的没列进来。');
   });
 
   // 分端（Reina 11/16）：近 5 天 iOS 和安卓
