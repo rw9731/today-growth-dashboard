@@ -655,7 +655,7 @@ if(revRows.length){ // 已排的 use case 都显示，周一还没有本周投�
     return `<tr class="brh b${tier}"><th scope="rowgroup" class="n">${title}</th>${madeTd(rows.flatMap(esOf))}<td class="n"><b>${t.n} / ${t.planned}</b> ${pct(t.n,t.planned)}${extTxt(t)}${ndTxt(t)}</td>${dueTd(rows.flatMap(esOf))}<td class="n"></td>${csTd(t)}${upTd(t)}<td class="num">${reviewMoney(t.cents)}${expTd(t.items,sum(rows.map(r=>expOf(r.u,r.xp??r.planned,r.br))))}</td><td class="n">${t.retention}</td><td class="nm"></td></tr>`;};
   // 本周专项（Reina 11/20）：新执行场景、美好生活计划、衣物管理单独拎出来看；排期行按 use case 或关键词认，衣物管理这类没进排期的按 use case 从本周首花素材里补
   const SPECIAL=[
-    {name:'执行场景（11/25 素材会：旅行中变更、商旅酒店、盯机酒价、粉香比价、打车、网页关会员）',uc:['AI01','TR02','TR03','SH09','WK07'],kw:/执行场景|（执行）|TR00-[67]|旅行中变更|商旅酒店|盯机票酒店价|粉香|浏览器|执行能力|云端/}, // Reina 11/30：按 11/25 素材会排的执行行（TR00-6/7、SH02-1/3、SH01-3）按细分场景认
+    {name:'执行场景（11/25 素材会：旅行中变更、商旅酒店、盯机酒价、粉象比价、打车、网页关会员）',uc:['AI01','TR02','TR03','SH09','WK07'],kw:/执行场景|（执行）|TR00-[67]|旅行中变更|商旅酒店|盯机票酒店价|粉象|浏览器|执行能力|云端/}, // Reina 11/30：按 11/25 素材会排的执行行（TR00-6/7、SH02-1/3、SH01-3）按细分场景认
     {name:'AI 打电话（AI03）',uc:['AI03'],kw:/打电话|AI 电话|AI03/},
     {name:'Ongoings（帮你跟进，中文名暂定）',uc:['AI02'],kw:/^Ongoings/,field:'sc'}, // 只认细分场景以 Ongoings 开头的行，美好生活里用 Ongoings 拍的几条不算（Reina 11/23）
     {name:'美好生活计划',uc:[],kw:/美好生活/},
