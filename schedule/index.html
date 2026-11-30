@@ -677,12 +677,12 @@ if(revRows.length){ // 已排的 use case 都显示，周一还没有本周投�
   const RI=[];
   const ndTxt=x=>{const k=(x.items||[]).filter(i=>i.nodata).length;return k?`<small class="q" style="display:block" title="审核通过就算上传（精剪交了就算），还没投出">其中 ${k} 条还没投出</small>`:'';};
   const extTxt=x=>x.ext?`<small class="q" style="display:block">另有星图达人原生 ${x.ext} 条</small>`:''; // 星图原生不在排期行里，不算进已放出（Reina 11/23）
-  const renderRow=x=>`<tr data-review-uc="${esc(x.u)}" data-ri="${RI.push(x.items||[])-1}" class="rx" title="点开看这批素材"><td class="n"><span class="rx-arrow">▸</span>${esc(reviewName(x.u))}${doList(x.es)}</td>${madeTd(esOf(x))}<td class="n"><b>${x.n} / ${x.planned||'—'}</b> ${pct(x.n,x.planned)}${extTxt(x)}${ndTxt(x)}</td>${dueTd(esOf(x))}<td class="n">${x.firstDates.slice(0,1).join('')||'—'}</td>${csTd(x)}${upTd(x)}<td class="num">${reviewMoney(x.cents)}${expTd(x.items,expOf(x.u,x.xp??x.planned,x.br))}</td><td class="n">${x.retention}</td><td class="nm">${x.best?`<div class="bst" title="${esc(x.best.name)}"><small class="q">${reviewMoney(x.best.cents)}</small> ${lnk(x.best.name,x.best.url)}</div>`:'—'}</td></tr>`;
+  const renderRow=x=>`<tr data-review-uc="${esc(x.u)}" data-ri="${RI.push(x.items||[])-1}" class="rx" title="点开看这批素材"><td class="n"><span class="rx-arrow">▸</span>${esc(x.lab||reviewName(x.u))}${doList(x.es)}</td>${madeTd(esOf(x))}<td class="n"><b>${x.n} / ${x.planned||'—'}</b> ${pct(x.n,x.planned)}${extTxt(x)}${ndTxt(x)}</td>${dueTd(esOf(x))}<td class="n">${x.firstDates.slice(0,1).join('')||'—'}</td>${csTd(x)}${upTd(x)}<td class="num">${reviewMoney(x.cents)}${expTd(x.items,expOf(x.u,x.xp??x.planned,x.br))}</td><td class="n">${x.retention}</td><td class="nm">${x.best?`<div class="bst" title="${esc(x.best.name)}"><small class="q">${reviewMoney(x.best.cents)}</small> ${lnk(x.best.name,x.best.url)}</div>`:'—'}</td></tr>`;
   const sumRow=(title,rows,tier)=>{const items=[...rows.flatMap(r=>itemsBy.get(r.br+'|'+r.u)||[])];const t=agg('',sum(rows.map(r=>r.planned)),items);
     return `<tr class="brh b${tier}"><th scope="rowgroup" class="n">${title}</th>${madeTd(rows.flatMap(esOf))}<td class="n"><b>${t.n} / ${t.planned}</b> ${pct(t.n,t.planned)}${extTxt(t)}${ndTxt(t)}</td>${dueTd(rows.flatMap(esOf))}<td class="n"></td>${csTd(t)}${upTd(t)}<td class="num">${reviewMoney(t.cents)}${expTd(t.items,sum(rows.map(r=>expOf(r.u,r.xp??r.planned,r.br))))}</td><td class="n">${t.retention}</td><td class="nm"></td></tr>`;};
   // 本周专项（Reina 11/20）：新执行场景、美好生活计划、衣物管理单独拎出来看；排期行按 use case 或关键词认，衣物管理这类没进排期的按 use case 从本周首花素材里补
   const SPECIAL=[
-    {name:'执行场景（11/25 素材会：旅行中变更、商旅酒店、盯机酒价、粉象比价、打车、网页关会员）',uc:['AI01','TR02','TR03','SH09','WK07'],kw:/执行场景|（执行）|TR00-[67]|旅行中变更|商旅酒店|盯机票酒店价|粉象|浏览器|执行能力|云端/}, // Reina 11/30：按 11/25 素材会排的执行行（TR00-6/7、SH02-1/3、SH01-3）按细分场景认
+    {name:'执行场景（11/25 素材会：旅行中变更、商旅酒店、盯机酒价、粉象比价、打车、网页关会员）',uc:['AI01','TR02','TR03','SH09','WK07'],kw:/执行场景|（执行）|TR00-[67]|旅行中变更|商旅酒店|盯机票酒店价|粉象|浏览器|执行能力|云端/,split:e=>{const t=(e.sc||'')+' '+(e.src||'');return /TR00-7|旅行中变更/.test(t)?'旅行中变更重排（TR00-7）':/TR00-6|商旅酒店/.test(t)?'商旅酒店（TR00-6）':/盯机票酒店价/.test(t)?'盯机酒价（SH02-3）':/粉象|比价/.test(t)&&e.uc==='SH02'?'天猫京东比价（粉象，SH02-1）':e.uc==='TR03'?'打车（TR03）':e.uc==='SH01'?'网页关会员（SH01-3）':e.uc==='AI01'?'浏览器代办（AI01）':'';}}, // Reina 11/30：按 11/25 素材会排的执行行（TR00-6/7、SH02-1/3、SH01-3）按细分场景认；行按细分场景分，看得出是哪种执行
     {name:'AI 打电话（AI03）',uc:['AI03'],kw:/打电话|AI 电话|AI03/},
     {name:'Ongoings（帮你跟进，中文名暂定）',uc:['AI02'],kw:/^Ongoings/,field:'sc'}, // 只认细分场景以 Ongoings 开头的行，美好生活里用 Ongoings 拍的几条不算（Reina 11/23）
     {name:'美好生活计划',uc:[],kw:/美好生活/},
@@ -696,7 +696,18 @@ if(revRows.length){ // 已排的 use case 都显示，周一还没有本周投�
     const names=new Set(items.map(x=>x.name));
     const extra=sp.uc.flatMap(u=>(P.HIST?.U?.[u]||[]).filter(r=>r[2]&&r[2]>=P.REV.week&&r[2]<=P.REV.end&&!names.has(r[0])).map(r=>({u,name:r[0],first:r[2],cents:Math.round(r[3]*100),act:r[4],ret:r[5],ret_cents:r[5]?Math.round(r[3]*100):0,up:null,url:r[8]||'',typ:({AI:'AI','二创':'达人剪辑'})[r[1]]||r[1]})));
     const all=items.concat(extra), us=[...new Set(es.map(e=>e.uc).concat(all.map(x=>x.u)))];
-    const rows=us.map(u=>({...agg(u,sum(es.filter(e=>e.uc===u).map(e=>Number(e.n))),all.filter(x=>x.u===u)),xp:sum(es.filter(e=>e.uc===u&&e.t!=='精剪').map(e=>Number(e.n))),es:es.filter(e=>e.uc===u)})).sort((a,b)=>b.cents-a.cents||b.planned-a.planned);
+    let rows;
+    if(sp.split){ // 按细分场景分行（Reina 11/30：出行综述看不出是执行场景）
+      const labOf=e=>sp.split(e)||reviewName(e.uc);
+      const labs=[...new Set(es.map(labOf))];
+      const used=new Set();
+      rows=labs.map(lab=>{const ee=es.filter(e=>labOf(e)===lab), rr=new Set(ee.map(entryRef).filter(Boolean)), u=ee[0].uc;
+        const its=all.filter(x=>rr.has(x.ref)); its.forEach(x=>used.add(x));
+        return {...agg(u,sum(ee.map(e=>Number(e.n))),its),xp:sum(ee.filter(e=>e.t!=='精剪').map(e=>Number(e.n))),es:ee,lab};});
+      const rest=all.filter(x=>!used.has(x));
+      [...new Set(rest.map(x=>x.u))].forEach(u=>rows.push({...agg(u,0,rest.filter(x=>x.u===u)),xp:0,es:[],lab:reviewName(u)+'（排期外）'}));
+      rows.sort((a,b)=>b.cents-a.cents||b.planned-a.planned);
+    } else rows=us.map(u=>({...agg(u,sum(es.filter(e=>e.uc===u).map(e=>Number(e.n))),all.filter(x=>x.u===u)),xp:sum(es.filter(e=>e.uc===u&&e.t!=='精剪').map(e=>Number(e.n))),es:es.filter(e=>e.uc===u)})).sort((a,b)=>b.cents-a.cents||b.planned-a.planned);
     const t=agg('',sum(es.map(e=>Number(e.n))),all);
     return {sp,rows,t,extra:extra.length};
   });
