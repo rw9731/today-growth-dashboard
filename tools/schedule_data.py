@@ -195,6 +195,11 @@ def families(rows, sub_map, *, merge_names=True):
         f.batch = f.first if f.first and f.first > start else f.upload
         f.uc = f.key_uc()
         f.kind = 'AI' if f.src.most_common(1)[0][0] == 'AIGC' else '二创'  # 只分两类：AI 片（含二剪）和真人片的二创
+        # 来源报成 AIGC 的真人二剪（11/24 涵涵不憨-只剪辑-A402，Reina 11/30）：名字没写 AI、写了 today koc/kol 或「只剪辑」的，算二创
+        nm = ' '.join(f.names)
+        if f.kind == 'AI' and not re.search(r'(?:^|[_-])AI(?:[_-]|素材|重拍)|AI素材|AI重拍|照真人', nm) and \
+                re.search(r'(?i)today\s*(koc|kol)|[_-](koc|kol)[_-]|只剪辑', nm):
+            f.kind = '二创'
         f.sub = sub_of(f, sub_map, warn_missing=merge_names)
     return list(fams.values()), of
 
