@@ -1,7 +1,7 @@
 {
  "A": {
-  "asof": "2026-11-28",
-  "week": "2026-11-23",
+  "asof": "2026-12-02",
+  "week": "2026-11-30",
   "start": 485,
   "tab": "f18d7b",
   "in_script": [
@@ -165,6 +165,14 @@
     "d": "1121"
    },
    {
+    "r": 1009,
+    "uc": "PS02",
+    "st": "修改后待审核",
+    "name": "个人日程与事务助理-PS02-A409-03-新细分场景-Ongoings-婴1-A组-20261130-替换.docx",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDk",
+    "d": "1125"
+   },
+   {
     "r": 1077,
     "uc": "WK00",
     "st": "需修改",
@@ -213,944 +221,227 @@
     "d": "1118"
    },
    {
-    "r": 1136,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-考研-缩成15分钟-同结构重写-A459-01-安旭-20261127-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExMzY",
+    "r": 1183,
+    "uc": "AI00",
+    "st": "修改后待审核",
+    "name": "AI 个人助理综述-AI00-美好生活-Ongoings-家2-A426-01-徐悦宁-20261125-改.docx",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExODM",
     "d": "1118"
    },
    {
-    "r": 1137,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-CFA-缩成15分钟-同结构重写-A459-02-安旭-20261127-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExMzc",
+    "r": 1184,
+    "uc": "AI00",
+    "st": "修改后待审核",
+    "name": "AI 个人助理综述-AI00-美好生活-Ongoings-学2-A426-02-徐悦宁-20261125-改.docx",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExODQ",
     "d": "1118"
    },
    {
-    "r": 1138,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-雅思-缩成15分钟-同结构重写-A459-03-安旭-20261127-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExMzg",
+    "r": 1185,
+    "uc": "AI00",
+    "st": "修改后待审核",
+    "name": "AI 个人助理综述-AI00-美好生活-Ongoings-讯2-A426-03-徐悦宁-20261125-改.docx",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExODU",
     "d": "1118"
    },
    {
-    "r": 1139,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-中级会计-同结构重写-A458-01-安旭-20261127-A组docx.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExMzk",
-    "d": "1118"
-   },
-   {
-    "r": 1140,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-税务师-同结构重写-A458-02-安旭-20261127-A组docx.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDA",
-    "d": "1118"
-   },
-   {
-    "r": 1141,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-建造师-同结构重写-A458-03-安旭-20261127-A组docx.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDE",
-    "d": "1118"
-   },
-   {
-    "r": 1142,
-    "uc": "PS01",
-    "st": "未审核",
-    "name": "工作沟通与协作-PS01-别再让我做决定-唯西创意-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDI",
-    "d": "1118"
-   },
-   {
-    "r": 1143,
-    "uc": "WK02",
-    "st": "未审核",
-    "name": "工作沟通与协作-WK02-产品经理-同结构重写-A460-01-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDM",
-    "d": "1118"
-   },
-   {
-    "r": 1144,
-    "uc": "WK02",
-    "st": "未审核",
-    "name": "工作沟通与协作-WK02-采购-同结构重写-A460-02-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDQ",
-    "d": "1118"
-   },
-   {
-    "r": 1145,
-    "uc": "WK02",
-    "st": "未审核",
-    "name": "工作沟通与协作-WK02-广告公司AE-同结构重写-A460-03-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDU",
-    "d": "1118"
-   },
-   {
-    "r": 1146,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-软考-同结构重写-A461-01-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDY",
-    "d": "1118"
-   },
-   {
-    "r": 1147,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-法考-同结构重写-A461-02-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDc",
-    "d": "1118"
-   },
-   {
-    "r": 1148,
-    "uc": "LG04",
-    "st": "未审核",
-    "name": "学习与成长-LG04-教资-同结构重写-A461-03-徐悦宁-20261127.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDg",
-    "d": "1118"
-   },
-   {
-    "r": 1149,
-    "uc": "WK00",
-    "st": "未审核",
-    "name": "工作沟通与协作-WK00-副业卡住了-01-唯西创意-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExNDk",
+    "r": 1186,
+    "uc": "AI00",
+    "st": "修改后待审核",
+    "name": "AI 个人助理综述-AI00-美好生活-Ongoings-家1-A426-04-徐悦宁-20261125-改.docx",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTExODY",
     "d": "1118"
    }
   ],
-  "ready": [
-   {
-    "r": 940,
-    "uc": "FN01",
-    "st": "可制作",
-    "name": "财务与投资-持仓有公告和异动时推给你-FN01-02-zxc-20261104-热点-换场景-372-01-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0MA",
-    "d": "1123"
-   },
-   {
-    "r": 941,
-    "uc": "FN01",
-    "st": "可制作",
-    "name": "财务与投资-持仓有公告和异动时推给你-FN01-02-zxc-20261104-热点-换场景-372-02-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0MQ",
-    "d": "1123"
-   },
-   {
-    "r": 944,
-    "uc": "PS06",
-    "st": "可制作",
-    "name": "个人日程与事务助理-出过福田没-PS06-小月-20261109-b组-换场景-384-01-出过天河没-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0NA",
-    "d": "1123"
-   },
-   {
-    "r": 945,
-    "uc": "PS06",
-    "st": "可制作",
-    "name": "个人日程与事务助理-出过福田没-PS06-小月-20261109-b组-换场景-399-01-出过二环没-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0NQ",
-    "d": "1124"
-   },
-   {
-    "r": 946,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-说来惭愧-换场景-371-01-岳父母生日-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0Ng",
-    "d": "1123"
-   },
-   {
-    "r": 947,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-说来惭愧-换场景-371-02-异地好朋友-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0Nw",
-    "d": "1123"
-   },
-   {
-    "r": 948,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-比赛信息提前晓-IN01-02-小李-261105-同脚本换画面-385-01-CBA-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0OA",
-    "d": "1124"
-   },
-   {
-    "r": 949,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-比赛信息提前晓-IN01-02-小李-261105-同脚本换画面-385-02-英超-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0OQ",
-    "d": "1124"
-   },
-   {
-    "r": 956,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-CPA-387-01-同结构换考试-A组-客户红字修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1Ng",
-    "d": "1124"
-   },
-   {
-    "r": 957,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-法考-387-02-同结构换考试-A组-客户红字修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1Nw",
-    "d": "1124"
-   },
-   {
-    "r": 984,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-说来惭愧_同结构重写_414-01_20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4NA",
-    "d": "1126"
-   },
-   {
-    "r": 985,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-说来惭愧_同结构重写_414-02_20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4NQ",
-    "d": "1126"
-   },
-   {
-    "r": 986,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "学习与成长-微信读书里读了一半的书，提醒你接着读-LG01-05-lst-20261102_同结构重写_403-02_20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4Ng",
-    "d": "1125"
-   },
-   {
-    "r": 987,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "学习与成长-微信读书里读了一半的书，提醒你接着读-LG01-05-lst-20261102_同结构重写_403-01_20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4Nw",
-    "d": "1125"
-   },
-   {
-    "r": 988,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "学习与成长-微信读书里读了一半的书，提醒你接着读-LG01-05-lst-20261102_同结构重写_403-03_20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4OA",
-    "d": "1125"
-   },
-   {
-    "r": 992,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-群里一堆事没回-PS01-02-小月-20261111_照真人-b组_同结构重写_A404-01_20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5Mg",
-    "d": "1125"
-   },
-   {
-    "r": 993,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-群里一堆事没回-PS01-02-小月-20261111_照真人-b组_同结构重写_A404-02_20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5Mw",
-    "d": "1125"
-   },
-   {
-    "r": 994,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-群里一堆事没回-PS01-02-小月-20261111_照真人-b组_同结构重写_A404-03_20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5NA",
-    "d": "1125"
-   },
-   {
-    "r": 997,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-比赛信息提前晓-IN01-02-小李-261105_同结构重写_A415-01-20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5Nw",
-    "d": "1125"
-   },
-   {
-    "r": 998,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-比赛信息提前晓-IN01-02-小李-261105_同结构重写_A415-02-20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5OA",
-    "d": "1125"
-   },
-   {
-    "r": 1001,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯2-听歌不折腾-AI-A组-A407-01-新细分场景.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDE",
-    "d": "1125"
-   },
-   {
-    "r": 1002,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯2-放心这回有我-AI-A组-A407-02-新细分场景.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDI",
-    "d": "1125"
-   },
-   {
-    "r": 1003,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯2-现场主打省心-AI-A组-A407-03-新细分场景.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDM",
-    "d": "1125"
-   },
-   {
-    "r": 1018,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-马拉松-A419-02-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTg",
-    "d": "1126"
-   },
-   {
-    "r": 1021,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯1-A420-03-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjE",
-    "d": "1126"
-   },
-   {
-    "r": 1022,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯1-A420-02-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjI",
-    "d": "1126"
-   },
-   {
-    "r": 1023,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-Ongoings-讯1-A420-01-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjM",
-    "d": "1126"
-   },
-   {
-    "r": 1024,
-    "uc": "WK01",
-    "st": "可制作",
-    "name": "工作沟通与协作-WK01-Ongoings-工1-A421-03-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjQ",
-    "d": "1126"
-   },
-   {
-    "r": 1025,
-    "uc": "WK01",
-    "st": "可制作",
-    "name": "工作沟通与协作-WK01-Ongoings-工1-A421-02-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjU",
-    "d": "1126"
-   },
-   {
-    "r": 1026,
-    "uc": "WK01",
-    "st": "可制作",
-    "name": "工作沟通与协作-WK01-Ongoings-工1-A421-01-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjY",
-    "d": "1126"
-   },
-   {
-    "r": 1027,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-Ongoings-家1-A422-01-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjc",
-    "d": "1126"
-   },
-   {
-    "r": 1028,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-Ongoings-家1-A422-03-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjg",
-    "d": "1126"
-   },
-   {
-    "r": 1029,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-Ongoings-家1-A422-04-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjk",
-    "d": "1126"
-   },
-   {
-    "r": 1030,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-Ongoings-家1-A422-02-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzA",
-    "d": "1126"
-   },
-   {
-    "r": 1034,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "LG01_AI_同结构重写_入园前接读育儿书_A312-01_sjl_20261118_同结构重写_A429-01_A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzQ",
-    "d": "1126"
-   },
-   {
-    "r": 1035,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "LG01_AI_同结构重写_入园前接读育儿书_A312-01_sjl_20261118_同结构重写_A429-02_A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzU",
-    "d": "1126"
-   },
-   {
-    "r": 1036,
-    "uc": "LG01",
-    "st": "可制作",
-    "name": "LG01_AI_同结构重写_入园前接读育儿书_A312-01_sjl_20261118_同结构重写_A429-03_A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzY",
-    "d": "1126"
-   }
-  ],
-  "done": [
-   {
-    "r": 942,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-脑子还在开会-375-01-新角度扩量-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0Mg",
-    "d": "1123",
-    "by": "个人日程与事务助理-PS01-脑子还在开会-375-01-新角度扩量_ltq_20261123"
-   },
-   {
-    "r": 943,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-我才想起那张画-375-02-新角度扩量-A组-20261121.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk0Mw",
-    "d": "1123",
-    "by": "个人日程与事务助理-PS01-我才想起那张画-375-02-新角度扩量_ltq_20261123"
-   },
-   {
-    "r": 950,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-带爸妈逛扬州-376-01-新内容-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1MA",
-    "d": "1123",
-    "by": "出行与旅行-TR01-带爸妈逛扬州-A376-01-新内容_lst_20261123"
-   },
-   {
-    "r": 951,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-约拍空出的半天-376-02-新内容-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1MQ",
-    "d": "1123",
-    "by": "出行与旅行-TR01-约拍空出的半天-A376-02-新内容_lst_20261123"
-   },
-   {
-    "r": 952,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-验收评审接娃撞一天-388-01-同结构重写-A组_照真人.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1Mg",
-    "d": "1124",
-    "by": "个人日程与事务助理-PS03-验收评审接娃撞一天-388-01-同结构重写-A组_照真人_yyz_20261123"
-   },
-   {
-    "r": 953,
-    "uc": "LG02",
-    "st": "可制作",
-    "name": "学习与成长-LG02-对答案对到半夜-374-03-同结构重构-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1Mw",
-    "d": "1123",
-    "by": "学习与成长-LG02-对答案对到半夜-A374-03-同结构重构_lst_20261123"
-   },
-   {
-    "r": 954,
-    "uc": "LG02",
-    "st": "可制作",
-    "name": "学习与成长-LG02-高数错第三回-374-01-同结构重构-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1NA",
-    "d": "1123",
-    "by": "学习与成长-LG02-高数错第三回-A374-01-同结构重构_lst_20261123"
-   },
-   {
-    "r": 955,
-    "uc": "LG02",
-    "st": "可制作",
-    "name": "学习与成长-LG02-四级听力回回丢分-374-02-同结构重构-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1NQ",
-    "d": "1123",
-    "by": "学习与成长-LG02-四级听力回回丢分-A374-02-同结构重构_lst_20261123"
-   },
-   {
-    "r": 958,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-教资辨析题错三回-390-01-同结构重构-A组-客户红字修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1OA",
-    "d": "1124",
-    "by": "学习与成长-LG04-教资辨析题错三回-390-01-同结构重构-A组-zxc-20261123"
-   },
-   {
-    "r": 959,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-考研数学错三回-390-02-同结构重构-A组-客户红字修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk1OQ",
-    "d": "1124",
-    "by": "学习与成长-LG04-考研数学错三回-390-02-同结构重构-A组-sjl-20261123"
-   },
-   {
-    "r": 961,
-    "uc": "LG02",
-    "st": "可制作",
-    "name": "学习与成长-LG02-临考磨枪-378-01-新细分场景-理工大学生期末复习-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2MQ",
-    "d": "1123",
-    "by": "学习与成长-LG02-临考磨枪-378-01-新细分场景-理工大学生期末复习-A组-sjl-20261123"
-   },
-   {
-    "r": 962,
-    "uc": "LG02",
-    "st": "可制作",
-    "name": "学习与成长-LG02-文人先别慌-378-02-新细分场景-文科大学生期末复习-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2Mg",
-    "d": "1123",
-    "by": "学习与成长-LG02-文人先别慌-378-02-新细分场景-文科大学生期末复习-A组-zxc-20261123"
-   },
-   {
-    "r": 963,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-份子随多少-379-01-新细分场景-同事结婚随份子-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2Mw",
-    "d": "1123",
-    "by": "随身记事与个人资料管理-NT01-份子随多少-379-01-新细分场景-同事结婚随份子-A组-sjl-20261123"
-   },
-   {
-    "r": 964,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-这礼送对了-379-02-新细分场景-春节给长辈领导走礼-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2NA",
-    "d": "1123",
-    "by": "随身记事与个人资料管理-NT01-这礼送对了-379-02-新细分场景-春节给长辈领导走礼-A组-sjl-20261124"
-   },
-   {
-    "r": 965,
-    "uc": "SH01",
-    "st": "可制作",
-    "name": "购物与生活服务-SH01-催款两副口气-380-01-新细分场景-自由设计师按合同回款-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2NQ",
-    "d": "1123",
-    "by": "购物与生活服务-SH01-催款两副口气-380-01-新细分场景-自由设计师按合同回款-A组-sjl-20261124"
-   },
-   {
-    "r": 966,
-    "uc": "SH01",
-    "st": "可制作",
-    "name": "购物与生活服务-SH01-钱还在合同里-380-02-新细分场景-小工作室老板按合同回款-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2Ng",
-    "d": "1123",
-    "by": "购物与生活服务-SH01-钱还在合同里-380-02-新细分场景-小工作室老板按合同回款-A组-sjl-20261124"
-   },
-   {
-    "r": 967,
-    "uc": "WK01",
-    "st": "可制作",
-    "name": "工作沟通与协作-WK01-见客户有底-381-01-新细分场景-销售见新客户前准备-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2Nw",
-    "d": "1123",
-    "by": "工作沟通与协作-WK01-见客户有底-381-01-新细分场景-销售见新客户前准备-A组-sjl-20261124"
-   },
-   {
-    "r": 968,
-    "uc": "SH07",
-    "st": "可制作",
-    "name": "购物与生活服务-SH07-先安顿住处-382-01-新方向-毕业生租房找房-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2OA",
-    "d": "1123",
-    "by": "购物与生活服务-SH07-先安顿住处-382-01-新方向-毕业生租房找房-A组-sjl-20261124"
-   },
-   {
-    "r": 969,
-    "uc": "SH07",
-    "st": "可制作",
-    "name": "购物与生活服务-SH07-爱你也心疼我-382-02-新方向-情侣租约到期换房-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk2OQ",
-    "d": "1123",
-    "by": "购物与生活服务-SH07-爱你也心疼我-382-02-新方向-情侣租约到期换房-A组-sjl-20261124"
-   },
-   {
-    "r": 970,
-    "uc": "SH07",
-    "st": "可制作",
-    "name": "购物与生活服务-SH07-公司搬家累我-382-03-新方向-公司搬家通勤变长换房-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3MA",
-    "d": "1123",
-    "by": "购物与生活服务-SH07-公司搬家累我-382-03-新方向-公司搬家通勤变长换房-A组-sjl-20261124"
-   },
-   {
-    "r": 971,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-自律人设有救-392-01-新细分场景-健身上班族每周总结-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3MQ",
-    "d": "1124",
-    "by": "个人日程与事务助理-PS01-自律人设有救-392-01-新细分场景-健身上班族每周总结-A组-sjl-20261124"
-   },
-   {
-    "r": 972,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-方案还要排队-392-02-新细分场景-带团队组长每周总结-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3Mg",
-    "d": "1124",
-    "by": "个人日程与事务助理-PS01-方案还要排队-392-02-新细分场景-带团队组长每周总结-A组-sjl-20261124"
-   },
-   {
-    "r": 973,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-下雨没白来-393-01-新细分场景-突然下雨改室内行程-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3Mw",
-    "d": "1124",
-    "by": "出行与旅行-TR01-下雨没白来-393-01-新细分场景-突然下雨改室内行程-A组-zxc-20261124"
-   },
-   {
-    "r": 974,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-爸再多看会-393-02-新细分场景-多停留后续安排顺延-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3NA",
-    "d": "1124",
-    "by": "出行与旅行-TR01-爸再多看会-393-02-新细分场景-多停留后续安排顺延-A组-zxc-20261124"
-   },
-   {
-    "r": 975,
-    "uc": "FN01",
-    "st": "可制作",
-    "name": "财务与投资-FN01-到站还没找齐-394-01-新细分场景-通勤看隔夜美股-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3NQ",
-    "d": "1124",
-    "by": "财务与投资-FN01-到站还没找齐-394-01-新细分场景-通勤看隔夜美股-A组-zxc-20261124"
-   },
-   {
-    "r": 976,
-    "uc": "FN01",
-    "st": "可制作",
-    "name": "财务与投资-FN01-送完娃看一会-394-02-新细分场景-送完孩子看隔夜美股-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3Ng",
-    "d": "1124",
-    "by": "财务与投资-FN01-送完娃看一会-394-02-新细分场景-送完孩子看隔夜美股-A组-zxc-20261124"
-   },
-   {
-    "r": 977,
-    "uc": "WK01",
-    "st": "可制作",
-    "name": "工作沟通与协作-WK01-死脑子快动啊-395-01-新细分场景-第一次见新老板会前准备-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk3Nw",
-    "d": "1124",
-    "by": "工作沟通与协作-WK01-死脑子快动啊-395-01-新细分场景-第一次见新老板会前准备-A组-zxc-20261124"
-   },
-   {
-    "r": 981,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-每周总结-405-01-20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4MQ",
-    "d": "1125",
-    "by": "个人日程与事务助理-PS01-自律人设有救-392-01-新细分场景-健身上班族每周总结-A组-sjl-20261124"
-   },
-   {
-    "r": 982,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-每周总结-405-02-20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4Mg",
-    "d": "1125",
-    "by": "个人日程与事务助理-PS01-自律人设有救-392-01-新细分场景-健身上班族每周总结-A组-sjl-20261124"
-   },
-   {
-    "r": 983,
-    "uc": "PS01",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS01-每周总结-405-03-20261123.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4Mw",
-    "d": "1125",
-    "by": "个人日程与事务助理-PS01-自律人设有救-392-01-新细分场景-健身上班族每周总结-A组-sjl-20261124"
-   },
-   {
-    "r": 989,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-元旦行程-A406-01-20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk4OQ",
-    "d": "1125",
-    "by": "出行与旅行-TR01-元旦行程-A406-01_ltq_20261124"
-   },
-   {
-    "r": 990,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-元旦行程-A406-02-20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5MA",
-    "d": "1125",
-    "by": "出行与旅行-TR01-元旦行程-A406-01_ltq_20261124"
-   },
-   {
-    "r": 991,
-    "uc": "TR01",
-    "st": "可制作",
-    "name": "出行与旅行-TR01-元旦行程-A406-03-20261123-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5MQ",
-    "d": "1125",
-    "by": "出行与旅行-TR01-元旦行程-A406-01_ltq_20261124"
-   },
-   {
-    "r": 995,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-年底送礼-A417-01-20261126-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5NQ",
-    "d": "1125",
-    "by": "随身记事与个人资料管理-NT01-年底送礼-A417-02-zxc-20261124"
-   },
-   {
-    "r": 996,
-    "uc": "NT01",
-    "st": "可制作",
-    "name": "随身记事与个人资料管理-NT01-年底送礼-A417-02-20261126-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5Ng",
-    "d": "1125",
-    "by": "随身记事与个人资料管理-NT01-年底送礼-A417-02-zxc-20261124"
-   },
-   {
-    "r": 999,
-    "uc": "SH06",
-    "st": "可制作",
-    "name": "购物与生活服务-SH06-头回见客户-AI-A组-A401-01-新方向.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTk5OQ",
-    "d": "1125",
-    "by": "购物与生活服务-SH06-头回见客户-AI-A组-A401-01-新方向-A组-sjl-20261125"
-   },
-   {
-    "r": 1000,
-    "uc": "SH06",
-    "st": "可制作",
-    "name": "购物与生活服务-SH06-妈妈也要顾-AI-A组-A401-02-新方向.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDA",
-    "d": "1125",
-    "by": "购物与生活服务-SH06-妈妈也要顾-AI-A组-A401-02-新方向-sjl-20261125"
-   },
-   {
-    "r": 1004,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-Ongoings-学1-A408-01-A组-备考教资，题要练报名也得落定.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDQ",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：学习与成长-LG04-Ongoings-学1-B220-02-耶耶-20261127"
-   },
-   {
-    "r": 1005,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-Ongoings-学1-A408-02-A组-项目要推进，自己的考试也得往前走.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDU",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：学习与成长-LG04-Ongoings-学1-B220-02-耶耶-20261127"
-   },
-   {
-    "r": 1006,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "学习与成长-LG04-Ongoings-学1-A408-03-A组-学明白，也能接着往下安排_客户意见修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDY",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：学习与成长-LG04-Ongoings-学1-B220-02-耶耶-20261127"
-   },
-   {
-    "r": 1007,
-    "uc": "PS02",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS02-Ongoings-婴1-A409-01-A组-外婆代带，妈妈交接少忙一轮.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDc",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴1-B222-01-<编导>-<日期>"
-   },
-   {
-    "r": 1008,
-    "uc": "PS02",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS02-Ongoings-婴1-A409-02-A组-三个人轮着带，交接不必再开会.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDg",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴1-B222-01-<编导>-<日期>"
-   },
-   {
-    "r": 1009,
-    "uc": "PS02",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS02-Ongoings-婴1-A409-03-A组-白天爷爷奶奶，晚上我们接着来.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMDk",
-    "d": "1125",
-    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴1-B222-01-<编导>-<日期>"
-   },
-   {
-    "r": 1013,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "A组_学习与成长_LG04_同结构重写_二胎妈妈备考CPA_416-01_午休四十分钟不能总欠着题债-常规录屏修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTM",
-    "d": "1126",
-    "by": "LG04_AI_同结构重写_教资碎片时间_280-01_lst_20261118_同结构重写_A430-03_zxc_20261125"
-   },
-   {
-    "r": 1014,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "A组_学习与成长_LG04_同结构重写_幼儿园老师准备教资面试_416-02_幼师下班还得给镜子加个班-常规录屏修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTQ",
-    "d": "1126",
-    "by": "LG04_AI_同结构重写_教资碎片时间_280-01_lst_20261118_同结构重写_A430-03_zxc_20261125"
-   },
-   {
-    "r": 1015,
-    "uc": "LG04",
-    "st": "可制作",
-    "name": "A组_学习与成长_LG04_同结构重写_外贸跟单员考中级会计_416-03_订单不能拖转职也不能年年等-常规录屏修订.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTU",
-    "d": "1126",
-    "by": "LG04_AI_同结构重写_教资碎片时间_280-01_lst_20261118_同结构重写_A430-03_zxc_20261125"
-   },
-   {
-    "r": 1016,
-    "uc": "IN01",
-    "st": "可制作",
-    "name": "信息检索与追踪-IN01-展览预约-A419-01-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTY",
-    "d": "1126",
-    "by": "信息检索与追踪-IN01-展览预约-A419-01-徐悦宁-zl-20261125"
-   },
-   {
-    "r": 1019,
-    "uc": "PS05",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS05-家庭聚餐-A418-01-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMTk",
-    "d": "1126",
-    "by": "个人日程与事务助理-PS05-家庭聚餐-A418-01-徐悦宁-zl-20261125"
-   },
-   {
-    "r": 1020,
-    "uc": "PS05",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS05-家庭聚餐-A418-02-徐悦宁-20261124.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMjA",
-    "d": "1126",
-    "by": "个人日程与事务助理-PS05-家庭聚餐-A418-01-徐悦宁-zl-20261125"
-   },
-   {
-    "r": 1031,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-01-安旭-20261124-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzE",
-    "d": "1126",
-    "by": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-02-安旭_yyz_20261125"
-   },
-   {
-    "r": 1032,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-02-安旭-20261124-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzI",
-    "d": "1126",
-    "by": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-02-安旭_yyz_20261125"
-   },
-   {
-    "r": 1033,
-    "uc": "PS03",
-    "st": "可制作",
-    "name": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-03-安旭-20261124-A组.docx",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/O1kqwF3CqiguXQkNuTbcOew0nNc?sheet=f18d7b&range=QTEwMzM",
-    "d": "1126",
-    "by": "个人日程与事务助理-PS03-周四周五：接娃和工作撞了，Today 提前排好-A431-02-安旭_yyz_20261125"
-   }
-  ],
-  "killed": 57,
-  "old": 339
+  "ready": [],
+  "done": [],
+  "killed": 59,
+  "old": 525
  },
  "B": {
-  "asof": "2026-11-28",
-  "week": "2026-11-23",
+  "asof": "2026-12-02",
+  "week": "2026-11-30",
   "start": 2,
   "tab": "c665d9",
-  "in_script": [],
+  "in_script": [
+   {
+    "r": 283,
+    "uc": "PS03",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-LG03-Ongoings-学3-B257-02-<编导>-<日期>",
+    "d": "1201",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4Mw"
+   },
+   {
+    "r": 284,
+    "uc": "PS03",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-LG03-Ongoings-学3-B257-03-<编导>-<日期>",
+    "d": "1201",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4NA"
+   },
+   {
+    "r": 286,
+    "uc": "PS02",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴2-B261-01-<编导>-<日期>",
+    "d": "1201",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4Ng"
+   },
+   {
+    "r": 289,
+    "uc": "IN01",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-IN01-Ongoings-讯1-B263-01-<编导>-<日期>",
+    "d": "1201",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4OQ"
+   },
+   {
+    "r": 292,
+    "uc": "PS01",
+    "st": "需修改",
+    "name": "命名：个人日程与事务助理-PS01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5Mg",
+    "d": "1202"
+   },
+   {
+    "r": 297,
+    "uc": "PS02",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-家2-B259-01-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5Nw"
+   },
+   {
+    "r": 298,
+    "uc": "PS02",
+    "st": "需修改",
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-家2-B259-01-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5OA"
+   },
+   {
+    "r": 299,
+    "uc": "IN01",
+    "st": "需修改",
+    "name": "命名：信息检索与追踪-IN01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5OQ",
+    "d": "1202"
+   },
+   {
+    "r": 300,
+    "uc": "IN01",
+    "st": "需修改",
+    "name": "命名：信息检索与追踪-IN01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwMA",
+    "d": "1202"
+   },
+   {
+    "r": 301,
+    "uc": "IN01",
+    "st": "需修改",
+    "name": "命名：信息检索与追踪-IN01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwMQ",
+    "d": "1202"
+   },
+   {
+    "r": 302,
+    "uc": "LG01",
+    "st": "需修改",
+    "name": "学习与成长-LG01-<关键词>-B<行号>-02-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwMg",
+    "d": "1202"
+   },
+   {
+    "r": 303,
+    "uc": "PS06",
+    "st": "需修改",
+    "name": "命名：个人日程与事务助理-PS06-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwMw",
+    "d": "1202"
+   },
+   {
+    "r": 304,
+    "uc": "PS06",
+    "st": "需修改",
+    "name": "命名：个人日程与事务助理-PS06-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwNA",
+    "d": "1202"
+   },
+   {
+    "r": 305,
+    "uc": "PS06",
+    "st": "需修改",
+    "name": "命名：个人日程与事务助理-PS06-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwNQ",
+    "d": "1202"
+   },
+   {
+    "r": 306,
+    "uc": "WK01",
+    "st": "需修改",
+    "name": "命名：工作沟通与协作-WK01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTMwNg",
+    "d": "1202"
+   }
+  ],
   "ready": [
    {
-    "r": 238,
-    "uc": "AI01",
+    "r": 290,
+    "uc": "PS01",
     "st": "可制作",
-    "name": "AI 个人助理综述-AI01-03-办居住证（3）.docx",
-    "d": "1126",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTIzOA"
+    "name": "命名：个人日程与事务助理-PS01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5MA"
+   },
+   {
+    "r": 291,
+    "uc": "PS01",
+    "st": "可制作",
+    "name": "命名：个人日程与事务助理-PS01-<关键词>-B<行号>-01-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI5MQ"
    }
   ],
   "done": [
    {
-    "r": 256,
-    "uc": "AI00",
+    "r": 270,
+    "uc": "WK01",
     "st": "可制作",
-    "name": "命名里带 AI00 和「美好生活」，比如：AI 个人助理综述-AI00-美好生活-B235-01-<编导>-<日期>",
-    "d": "1128",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI1Ng",
-    "by": "AI 个人助理综述-AI00-美好生活-B145-07-包子-20261121"
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-WK01-Ongoings-工1-B254-01-<编导>-<日期>",
+    "d": "1130",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI3MA",
+    "by": "工作沟通与协作-WK01-Ongoings-工1-B254-03-小月-20261130"
    },
    {
-    "r": 264,
+    "r": 276,
     "uc": "AI00",
     "st": "可制作",
-    "name": "AI 个人助理综述-AI00-美好生活-B243-01-包子-20261128",
-    "d": "1128",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI2NA",
-    "by": "AI 个人助理综述-AI00-美好生活-B145-07-包子-20261121"
+    "name": "命名里加 Ongoings 和故事编号。命名里带 AI00 和「美好生活」，比如：AI 个人助理综述-AI00-美好生活-B255-01-<编导>-<日期>",
+    "d": "1201",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI3Ng",
+    "by": "AI 个人助理综述-AI00-美好生活-A449-01-徐悦宁_ltq_20261127"
    },
    {
-    "r": 265,
-    "uc": "AI00",
+    "r": 285,
+    "uc": "PS03",
     "st": "可制作",
-    "name": "命名里带 AI00 和「美好生活」，比如：AI 个人助理综述-AI00-美好生活-B235-01-<编导>-<日期>",
-    "d": "1128",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI2NQ",
-    "by": "AI 个人助理综述-AI00-美好生活-B145-07-包子-20261121"
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-LG03-Ongoings-学3-B257-04-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4NQ",
+    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS03-Ongoings-家1-B262-01-<编导>-<日期>"
    },
    {
-    "r": 266,
-    "uc": "AI00",
+    "r": 287,
+    "uc": "PS02",
     "st": "可制作",
-    "name": "命名里带 AI00 和「美好生活」，比如：AI 个人助理综述-AI00-美好生活-B235-01-<编导>-<日期>",
-    "d": "1128",
-    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI2Ng",
-    "by": "AI 个人助理综述-AI00-美好生活-B145-07-包子-20261121"
+    "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴2-B261-01-<编导>-<日期>",
+    "d": "1202",
+    "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4Nw",
+    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴1-B222-01-<编导>-<日期>"
    }
   ],
-  "killed": 12,
-  "old": 0
+  "killed": 13,
+  "old": 1
  }
 }
