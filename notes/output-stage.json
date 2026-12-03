@@ -1,6 +1,6 @@
 {
  "A": {
-  "asof": "2026-12-02",
+  "asof": "2026-12-03",
   "week": "2026-11-30",
   "start": 485,
   "tab": "f18d7b",
@@ -259,7 +259,7 @@
   "old": 525
  },
  "B": {
-  "asof": "2026-12-02",
+  "asof": "2026-12-03",
   "week": "2026-11-30",
   "start": 2,
   "tab": "c665d9",
@@ -420,7 +420,7 @@
     "name": "命名里加 Ongoings 和故事编号。命名里带 AI00 和「美好生活」，比如：AI 个人助理综述-AI00-美好生活-B255-01-<编导>-<日期>",
     "d": "1201",
     "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI3Ng",
-    "by": "AI 个人助理综述-AI00-美好生活-A449-01-徐悦宁_ltq_20261127"
+    "by": "AI 个人助理综述-AI00-美好生活-B145-01-小李-20261121"
    },
    {
     "r": 285,
@@ -438,7 +438,7 @@
     "name": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴2-B261-01-<编导>-<日期>",
     "d": "1202",
     "link": "https://ecn9dk42chzo.feishu.cn/wiki/UKghwNDuNiRtPRk82vwcwylwnAb?sheet=c665d9&range=QTI4Nw",
-    "by": "命名里带 Ongoings 和故事编号，比如：<一级分类>-PS02-Ongoings-婴1-B222-01-<编导>-<日期>"
+    "by": "工作沟通与协作-PS02-Ongoings-婴1-B223-01-包子-20261128"
    }
   ],
   "killed": 13,
